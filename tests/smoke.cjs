@@ -37,6 +37,7 @@ element('generate').onclick();
 assert.match(element('packet').value, /Suspended March 12 \[S1\]/);
 
 documentClick({ target: { closest: () => ({ dataset: { sourceDelete: first.id } }) } });
+assert.equal(element('stale').hidden, false, 'an older packet must be marked stale');
 assert.match(element('gaps').innerHTML, /Broken claim citation/);
 assert.match(element('gaps').innerHTML, /Broken citation/);
 
@@ -46,4 +47,18 @@ element('addSource').onclick();
 const state = JSON.parse(storage.values().next().value);
 assert.equal(state.sources[0].ref, 'S2', 'deleted citation must never be reused');
 assert.equal(state.claims[0].sourceId, first.id, 'broken references must remain visible');
+
+// A prototype export had no claim list or persistent source reference.
+storage.set('appeal-packet-builder-v1', JSON.stringify({
+  platform: 'Example', account: '', decision: '', request: '', deadline: '', packet: '',
+  sources: [{ id: 'old', title: 'Legacy notice', date: '', type: 'Platform notice', text: 'Notice' }],
+  events: [{ id: 'event', date: '', text: 'Decision', sourceId: 'old' }],
+}));
+elements.clear();
+vm.runInNewContext(script, context);
+assert.match(element('sources').innerHTML, /\[S1\] Legacy notice/);
+element('sourceTitle').value = 'New notice';
+element('sourceText').value = 'New text';
+element('addSource').onclick();
+assert.equal(JSON.parse(storage.get('appeal-packet-builder-v1')).sources[1].ref, 'S2');
 console.log('Citation and claim smoke test passed');
