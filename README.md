@@ -2,6 +2,8 @@
 
 **Stage: prototype (`v0.1.0` released); MVP (`P0`) in progress.** The current main branch includes early MVP work and is not a completed MVP.
 
+The MVP scope includes decision-specific route guidance for Claude, Gemini Apps, and ChatGPT/OpenAI. The current main branch offers an initial official-source-linked guide; it still needs validation against real redacted notices before the MVP gate is met.
+
 Turn platform notices, correspondence, and dated events into a sourced timeline and an editable appeal packet. Designed for creators, small businesses, and advocacy groups dealing with an automated platform decision.
 
 ## What it does
@@ -10,6 +12,7 @@ Turn platform notices, correspondence, and dated events into a sourced timeline 
 - Keeps excerpts or descriptions of notices and correspondence in a numbered evidence index.
 - Links timeline events to sources and flags recollections without documentary support.
 - Gives evidence persistent citation IDs and lets users review claims against cited excerpts on the current main branch.
+- Offers a choice of AI-service decision types and links to the provider's published review guidance, while recording the route stated in the user's own notice.
 - Generates an editable Markdown packet with a timeline, request, and evidence index.
 - Saves the working draft in browser storage; exports Markdown and portable JSON.
 
