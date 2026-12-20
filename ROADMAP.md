@@ -2,7 +2,7 @@
 
 Updated 2026-12-20. This is a product plan, not a statement that all listed features exist. The starting point is the [v0.1.0 browser app](README.md): manually pasted evidence, sourced events, an editable Markdown packet, and local JSON backup.
 
-**Stage labels:** `v0.1.0` = prototype; `P0` completion = MVP; `P1` = complete appeal cycle; `P2` = guided playbooks and collaboration. The main branch has begun P0, but P0 exit criteria are not yet met. The first slice adds persistent evidence IDs, claim-to-source review, and broken-citation flags. Original-file intake, verified extraction, round-trip tests, and accessibility review remain.
+**Stage labels:** `v0.1.0` = prototype; `P0` completion = MVP, including Claude, Gemini Apps, and ChatGPT/OpenAI decision routes; `P1` = complete appeal cycle; `P2` = additional playbooks and collaboration. The main branch has begun P0, but P0 exit criteria are not yet met. Stable citations, claim review, and initial official-source-linked AI-service guidance exist. Original-file intake, verified extraction, route validation against redacted notices, round-trip tests, and accessibility review remain.
 
 ## Product promise
 
@@ -29,10 +29,10 @@ Help a person preserve a defensible record, identify the next available review s
 1. **Case model and citations.** Separate original source, excerpt, event, claim, decision, and submission. Assign persistent source IDs; citations remain stable after deletion or reordering. Store source location and quote spans. A removed source leaves a visible broken citation until repaired.
 2. **Local document intake.** Accept PDF, email (`.eml`), images, and text as original attachments. Extract text on-device when feasible, show extraction uncertainty, and require the user to confirm dates and quotations. Allow manual entry when extraction fails. Treat source contents as data, never instructions.
 3. **Claim review.** Provide a table of claim, supporting source, exact excerpt, confidence, counterevidence, and requested correction. Flag unsupported statements and date conflicts without silently rewriting them. Generation uses confirmed claims and clearly labels the user's interpretation.
-4. **Decision and route triage.** Ask platform, decision type, account type, location, notice date, and prior appeal status. Display an official source link, checked date, and applicability notes for each route; permit “unknown” and manual override. Never calculate a deadline from a platform rule without showing its source and applicable conditions.
+4. **Decision and route triage for Claude, Gemini Apps, and ChatGPT/OpenAI.** Ask product, decision type, account type, location, notice date, and prior appeal status. Distinguish warning, account restriction or closure, organization restriction, verification, support, and response feedback where applicable. Display an official source link, checked date, and applicability notes for each route; permit “unknown” and manual override. Validate routes against representative redacted notices and actual provider entry points. Never calculate a deadline from a platform rule without showing its source and applicable conditions.
 5. **Accessibility and reliability.** Keyboard and screen-reader pass, mobile workflow, import migration, export round-trip checks, and end-to-end tests for citation integrity and data loss.
 
-**P0 exit criteria:** A user can import originals, verify extracts, link each material claim to a stable source, see unresolved gaps, and export a packet and evidence index without losing data in a backup round trip.
+**P0 exit criteria:** A user can import originals, verify extracts, link each material claim to a stable source, see unresolved gaps, identify the applicable next step for a supported Claude, Gemini Apps, or ChatGPT/OpenAI decision (or see an explicit unknown state), and export a packet and evidence index without losing data in a backup round trip. The three guides are checked against official sources and representative notices.
 
 ### P1 — Complete an appeal cycle
 
@@ -45,7 +45,7 @@ Help a person preserve a defensible record, identify the next available review s
 
 ### P2 — Guided workflows and collaboration
 
-- Build three initial AI-service playbooks for **Claude, Gemini Apps, and ChatGPT/OpenAI**, with decision-specific branches below. Then choose additional playbooks such as YouTube channel termination and Etsy permanent seller suspension from user interviews. Each includes eligibility, official appeal path, deadlines and attempt limits where applicable, evidence checklist, policy revision date, and owner for maintenance. Platform pages can change; stale playbooks are disabled or marked unverified.
+- Extend the three MVP AI-service route guides into richer maintained playbooks. Choose additional playbooks such as YouTube channel termination and Etsy permanent seller suspension from user interviews. Each includes eligibility, official appeal path, deadlines and attempt limits where applicable, evidence checklist, policy revision date, and owner for maintenance. Platform pages can change; stale playbooks are disabled or marked unverified.
 - Add consent-based advocate review with a redacted copy, comments, changes, and revocable access. This requires a separate security design and backend decision before implementation.
 - Add multilingual drafting with source text alongside translations and a required human review of critical dates, policy terms, and quoted language.
 
@@ -59,7 +59,7 @@ Help a person preserve a defensible record, identify the next available review s
 | Gemini Apps | Distinguish Gemini Apps enforcement from a Google Account restriction and from a blocked response or ordinary availability error. The published Gemini appeal route for a disabled account is the banner or email link; response feedback is a different flow. | Exact banner or notification wording, product and account type, restriction start, and steps already taken. |
 | ChatGPT/OpenAI | Distinguish warning, temporary safety suspension, permanent closure, missed verification, lost login, and API organization issue. Follow the decision-specific notice link or published intake/support fallback; do not present a generic support conversation as an appeal. | Notice, user and organization IDs when available, relevant activity and dates, unauthorized access window, security steps, and request IDs for API issues; do not collect full payment card numbers or security codes. |
 
-These are **candidate playbooks**, not implemented advice. Test each branch against actual redacted notices and the live form before shipping. Record the official source URL and last checked date in the playbook. Avoid claiming every restriction is automated; preserve the distinction between a model refusing one response and an account-level decision.
+The initial route guidance is being built in P0; the richer playbooks remain P2. Test each P0 branch against actual redacted notices and the live form before declaring MVP. Record the official source URL and last checked date. Avoid claiming every restriction is automated; preserve the distinction between a model refusing one response and an account-level decision.
 
 ### P3 — Research and systemic redress
 
@@ -68,7 +68,7 @@ These are **candidate playbooks**, not implemented advice. Test each branch agai
 
 ## Validation before expanding scope
 
-Interview 6–10 people across AI-service users, creators, small sellers, and advocates about their last appeal. Ask them to show a redacted notice, the exact form they faced, and what they tried; do not collect originals unnecessarily. Observe whether they can finish a packet using v0.1.0. Measure time to first sourced claim, percentage of claims supported, completion of a usable short form, and whether they retain proof of submission. Validate the three named AI-service playbooks first; pick further playbooks from observed demand, not platform popularity alone.
+Interview 6–10 people across AI-service users, creators, small sellers, and advocates about their last appeal. Ask them to show a redacted notice, the exact form they faced, and what they tried; do not collect originals unnecessarily. Observe whether they can finish a packet using the current build. Measure time to first sourced claim, percentage of claims supported, completion of a usable short form, and whether they retain proof of submission. Validate the three named AI-service routes before declaring MVP; pick further playbooks from observed demand, not platform popularity alone.
 
 ## Risks and product constraints
 
