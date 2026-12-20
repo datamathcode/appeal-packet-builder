@@ -12,6 +12,8 @@ Turn platform notices, correspondence, and dated events into a sourced timeline 
 
 The app does not read uploaded PDFs or emails, verify evidence, look up platform policy, or send appeals. The user pastes the relevant excerpts and checks the packet against original documents.
 
+See the [feature roadmap](ROADMAP.md) for planned evidence preservation, appeal tracking, and service-specific playbooks, including Claude, Gemini Apps, and ChatGPT/OpenAI.
+
 ## Getting started
 
 Download `appeal-packet-builder.html` and open it in a modern browser. No installation, account, server, API key, or build step is required. Add case details, evidence, and events; then select **Generate from case**. Review and edit the packet before downloading it.
