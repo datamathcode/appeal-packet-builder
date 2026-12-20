@@ -28,13 +28,14 @@ To make a backup, select **Export case .json**. **Import case .json** replaces t
 
 ## Architecture and development
 
-This repository has one standalone HTML file with embedded CSS and vanilla JavaScript. It uses `localStorage`, `Blob` downloads, and the browser clipboard API where available. No external scripts or network requests are part of the app. Evidence and events use stable internal IDs, while `[S1]`, `[S2]`, and so on are regenerated display citations for the current evidence order.
+This repository has one standalone HTML file with embedded CSS and vanilla JavaScript. It uses `localStorage`, `Blob` downloads, and the browser clipboard API where available. No external scripts or network requests are part of the app. Evidence and events use stable internal IDs. Display citations such as `[S1]` are persistent and are never reused after source removal.
 
 | File | Purpose |
 | --- | --- |
 | `appeal-packet-builder.html` | Complete client-side application |
 | `CHANGELOG.md` | Release history |
 | `ROADMAP.md` | MVP boundary and later stages |
+| `UI_RESEARCH.md` | Free UI library review and visual direction |
 | `tests/smoke.cjs` | Citation and claim integrity smoke test |
 | `LICENSE` | MIT license |
 
