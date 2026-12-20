@@ -20,6 +20,19 @@ const context = {
   prompt() { throw Error('Unexpected prompt'); },
 };
 vm.runInNewContext(script, context);
+for (const [service, decision, expected] of [
+  ['claude', 'organization', 'Request a review'],
+  ['gemini', 'disabled', 'notification banner'],
+  ['openai', 'temporary', 'suspension email'],
+]) {
+  element('guideService').value = service;
+  element('guideService').onchange();
+  element('guideDecision').value = decision;
+  element('guideDecision').onchange();
+  assert.match(element('route').innerHTML, new RegExp(expected));
+}
+element('noticeRoute').value = 'Notice says use account inbox';
+element('noticeRoute').listeners.input();
 element('sourceTitle').value = 'First notice';
 element('sourceText').value = 'Your account was suspended on March 12.';
 element('addSource').onclick();
@@ -35,6 +48,7 @@ element('eventSource').value = first.id;
 element('addEvent').onclick();
 element('generate').onclick();
 assert.match(element('packet').value, /Suspended March 12 \[S1\]/);
+assert.match(element('packet').value, /Route stated in notice: Notice says use account inbox/);
 
 documentClick({ target: { closest: () => ({ dataset: { sourceDelete: first.id } }) } });
 assert.equal(element('stale').hidden, false, 'an older packet must be marked stale');
