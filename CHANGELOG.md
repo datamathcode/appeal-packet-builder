@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — P0 MVP work
+
+### Added
+
+- Persistent evidence citation identifiers, claim-to-source entries, and warnings for missing sources or mismatched quotations.
+- A smoke test for citation behavior after source removal.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added
