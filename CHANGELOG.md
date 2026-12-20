@@ -7,6 +7,7 @@
 - Persistent evidence citation identifiers, claim-to-source entries, and warnings for missing sources or mismatched quotations.
 - A smoke test for citation behavior after source removal.
 - Initial Claude, Gemini Apps, and ChatGPT/OpenAI decision-route guidance with official references and notice-specific override.
+- A casework-inspired interface with clearer typography, evidence emphasis, responsive layout, and reduced-motion support.
 
 ## [0.1.0] - 2026-12-20
 
