@@ -2,6 +2,8 @@
 
 Updated 2026-12-20. This is a product plan, not a statement that all listed features exist. The starting point is the [v0.1.0 browser app](README.md): manually pasted evidence, sourced events, an editable Markdown packet, and local JSON backup.
 
+**Stage labels:** `v0.1.0` = prototype; `P0` completion = MVP; `P1` = complete appeal cycle; `P2` = guided playbooks and collaboration. The main branch has begun P0, but P0 exit criteria are not yet met. The first slice adds persistent evidence IDs, claim-to-source review, and broken-citation flags. Original-file intake, verified extraction, round-trip tests, and accessibility review remain.
+
 ## Product promise
 
 Help a person preserve a defensible record, identify the next available review step, and prepare a concise, checkable submission. The user remains in control of factual claims and submission. Do not infer that an automated decision occurred unless the notice or platform confirms it.
