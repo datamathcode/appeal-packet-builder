@@ -1,5 +1,7 @@
 # Appeal Packet Builder
 
+**Stage: prototype (`v0.1.0` released); MVP (`P0`) in progress.** The current main branch includes early MVP work and is not a completed MVP.
+
 Turn platform notices, correspondence, and dated events into a sourced timeline and an editable appeal packet. Designed for creators, small businesses, and advocacy groups dealing with an automated platform decision.
 
 ## What it does
@@ -7,6 +9,7 @@ Turn platform notices, correspondence, and dated events into a sourced timeline 
 - Records the decision, account reference, requested resolution, and known deadline.
 - Keeps excerpts or descriptions of notices and correspondence in a numbered evidence index.
 - Links timeline events to sources and flags recollections without documentary support.
+- Gives evidence persistent citation IDs and lets users review claims against cited excerpts on the current main branch.
 - Generates an editable Markdown packet with a timeline, request, and evidence index.
 - Saves the working draft in browser storage; exports Markdown and portable JSON.
 
@@ -28,9 +31,11 @@ This repository has one standalone HTML file with embedded CSS and vanilla JavaS
 | --- | --- |
 | `appeal-packet-builder.html` | Complete client-side application |
 | `CHANGELOG.md` | Release history |
+| `ROADMAP.md` | MVP boundary and later stages |
+| `tests/smoke.cjs` | Citation and claim integrity smoke test |
 | `LICENSE` | MIT license |
 
-To validate the JavaScript syntax after editing, extract the inline `<script>` contents and run `node --check` on the result. Manually exercise add, edit, delete, import, export, packet generation, and mobile layout before a release. There is no automated test suite yet.
+Run `node tests/smoke.cjs` for the claim and citation integrity check. Manually exercise add, edit, delete, import, export, packet generation, and mobile layout before a release. Browser automation remains to be added.
 
 ## Contributing
 
