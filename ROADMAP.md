@@ -43,11 +43,21 @@ Help a person preserve a defensible record, identify the next available review s
 
 ### P2 — Guided workflows and collaboration
 
-- Start with two narrowly scoped playbooks, selected after user interviews, such as YouTube channel termination and Etsy permanent seller suspension. Each includes eligibility, official appeal path, deadlines and attempt limits where applicable, evidence checklist, policy revision date, and owner for maintenance. Platform pages can change; stale playbooks are disabled or marked unverified.
+- Build three initial AI-service playbooks for **Claude, Gemini Apps, and ChatGPT/OpenAI**, with decision-specific branches below. Then choose additional playbooks such as YouTube channel termination and Etsy permanent seller suspension from user interviews. Each includes eligibility, official appeal path, deadlines and attempt limits where applicable, evidence checklist, policy revision date, and owner for maintenance. Platform pages can change; stale playbooks are disabled or marked unverified.
 - Add consent-based advocate review with a redacted copy, comments, changes, and revocable access. This requires a separate security design and backend decision before implementation.
 - Add multilingual drafting with source text alongside translations and a required human review of critical dates, policy terms, and quoted language.
 
 **P2 exit criteria:** Playbooks pass periodic link and policy review; collaborators can see only the case data explicitly shared with them.
+
+#### Initial AI-service playbook scope
+
+| Service | Distinct decisions and routes to model | Evidence prompts |
+| --- | --- | --- |
+| Claude | Distinguish account suspension or termination (appeal form after sign-in), organization on hold (request review on affected organization), and usage warning (the published warning contact). A login problem or subscription issue follows support guidance rather than assuming a policy appeal. | Notice and account/organization identifiers, dates, relevant usage context, and any organization hold message; never request passwords or API keys. |
+| Gemini Apps | Distinguish Gemini Apps enforcement from a Google Account restriction and from a blocked response or ordinary availability error. The published Gemini appeal route for a disabled account is the banner or email link; response feedback is a different flow. | Exact banner or notification wording, product and account type, restriction start, and steps already taken. |
+| ChatGPT/OpenAI | Distinguish warning, temporary safety suspension, permanent closure, missed verification, lost login, and API organization issue. Follow the decision-specific notice link or published intake/support fallback; do not present a generic support conversation as an appeal. | Notice, user and organization IDs when available, relevant activity and dates, unauthorized access window, security steps, and request IDs for API issues; do not collect full payment card numbers or security codes. |
+
+These are **candidate playbooks**, not implemented advice. Test each branch against actual redacted notices and the live form before shipping. Record the official source URL and last checked date in the playbook. Avoid claiming every restriction is automated; preserve the distinction between a model refusing one response and an account-level decision.
 
 ### P3 — Research and systemic redress
 
@@ -56,7 +66,7 @@ Help a person preserve a defensible record, identify the next available review s
 
 ## Validation before expanding scope
 
-Interview 6–10 people across creators, small sellers, and advocates about their last appeal. Ask them to show a redacted notice, the exact form they faced, and what they tried; do not collect originals unnecessarily. Observe whether they can finish a packet using v0.1.0. Measure time to first sourced claim, percentage of claims supported, completion of a usable short form, and whether they retain proof of submission. Pick the first two playbooks from observed demand, not platform popularity alone.
+Interview 6–10 people across AI-service users, creators, small sellers, and advocates about their last appeal. Ask them to show a redacted notice, the exact form they faced, and what they tried; do not collect originals unnecessarily. Observe whether they can finish a packet using v0.1.0. Measure time to first sourced claim, percentage of claims supported, completion of a usable short form, and whether they retain proof of submission. Validate the three named AI-service playbooks first; pick further playbooks from observed demand, not platform popularity alone.
 
 ## Risks and product constraints
 
@@ -75,3 +85,6 @@ These sources motivate the roadmap, not a universal rule engine. Recheck them wh
 - [Etsy permanent suspension appeals](https://help.etsy.com/hc/en-us/articles/6298920789271-How-to-File-an-Appeal-for-a-Permanently-Suspended-Account): distinct temporary/permanent routes, stated appeal window, corrective actions, and supporting documents.
 - [Meta ad review policy](https://business-auth.facebook.com/business/ads/review-policy-guidelines): review via Business Support Home for certain business restrictions.
 - [EU Digital Services Act, Articles 17, 20, and 21](https://eur-lex.europa.eu/eli/reg/2022/2065): reasons, internal complaint handling, and eligible out-of-court settlement routes subject to the regulation's scope.
+- [Claude safeguards warnings and appeals](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals) and [Claude support](https://support.claude.com/en/articles/9015913-how-to-get-support): different routes for banned accounts, organizations on hold, warnings, and account support.
+- [Gemini Apps user guidelines](https://support.google.com/gemini/answer/18481641) and [Gemini error-code help](https://support.google.com/gemini/answer/18647528): enforcement appeal through notice/banner versus response feedback and other access errors.
+- [OpenAI account warnings, safety suspensions, and closures](https://help.openai.com/en/articles/10562188-openai-account-warnings-safety-suspensions-and-closures) and [contacting support](https://help.openai.com/en/articles/6614161-how-can-i-contact-support): distinct review paths and evidence requests for ChatGPT and API accounts.
