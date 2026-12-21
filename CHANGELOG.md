@@ -11,6 +11,7 @@
 - Small original-file attachments for evidence with SHA-256 checksums, text/email draft extraction, download, and checksum-checked JSON restore.
 - Case context and manual location references for original evidence and claim excerpts; descriptive labels for repeated list actions.
 - A static audit for form labels, offline assets, status announcements, and reduced-motion support.
+- Evidence verification flags that distinguish user-compared excerpts from unchecked records in the gaps list and packet.
 
 ## [0.1.0] - 2026-12-20
 
