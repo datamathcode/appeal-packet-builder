@@ -8,6 +8,7 @@
 - A smoke test for citation behavior after source removal.
 - Initial Claude, Gemini Apps, and ChatGPT/OpenAI decision-route guidance with official references and notice-specific override.
 - A casework-inspired interface with clearer typography, evidence emphasis, responsive layout, and reduced-motion support.
+- Small original-file attachments for evidence with SHA-256 checksums, text/email draft extraction, download, and checksum-checked JSON restore.
 
 ## [0.1.0] - 2026-12-20
 
