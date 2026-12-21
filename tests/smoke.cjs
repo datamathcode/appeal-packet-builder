@@ -33,8 +33,13 @@ for (const [service, decision, expected] of [
 }
 element('noticeRoute').value = 'Notice says use account inbox';
 element('noticeRoute').listeners.input();
+element('accountType').value = 'API organization';
+element('accountType').listeners.input();
+element('region').value = 'US';
+element('region').listeners.input();
 element('sourceTitle').value = 'First notice';
 element('sourceText').value = 'Your account was suspended on March 12.';
+element('sourceLocation').value = 'Email subject and first paragraph';
 element('addSource').onclick();
 const first = JSON.parse(storage.values().next().value).sources[0];
 assert.equal(first.ref, 'S1');
@@ -42,6 +47,7 @@ assert.equal(first.ref, 'S1');
 element('claimText').value = 'Suspended March 12';
 element('claimSource').value = first.id;
 element('claimQuote').value = 'account was suspended';
+element('claimLocation').value = 'First paragraph';
 element('addClaim').onclick();
 element('eventText').value = 'Account was suspended';
 element('eventSource').value = first.id;
@@ -49,6 +55,9 @@ element('addEvent').onclick();
 element('generate').onclick();
 assert.match(element('packet').value, /Suspended March 12 \[S1\]/);
 assert.match(element('packet').value, /Route stated in notice: Notice says use account inbox/);
+assert.match(element('packet').value, /Account type: API organization/);
+assert.match(element('packet').value, /Original location: Email subject and first paragraph/);
+assert.match(element('packet').value, /exact excerpt: “account was suspended” \(First paragraph\)/);
 
 documentClick({ target: { closest: () => ({ dataset: { sourceDelete: first.id } }) } });
 assert.equal(element('stale').hidden, false, 'an older packet must be marked stale');
