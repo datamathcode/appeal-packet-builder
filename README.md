@@ -39,9 +39,10 @@ This repository has one standalone HTML file with embedded CSS and vanilla JavaS
 | `UI_RESEARCH.md` | Free UI library review and visual direction |
 | `tests/smoke.cjs` | Citation and claim integrity smoke test |
 | `tests/attachments.cjs` | Original-file backup and checksum smoke test |
+| `tests/static-audit.cjs` | Form-label, offline asset, and reduced-motion checks |
 | `LICENSE` | MIT license |
 
-Run `node tests/smoke.cjs` and `node tests/attachments.cjs` for citation, route-selection, source-location, and original-file backup checks. Manually exercise add, edit, delete, import, export, packet generation, keyboard navigation, and mobile layout before a release. Browser automation remains to be added.
+Run `node tests/static-audit.cjs`, `node tests/smoke.cjs`, and `node tests/attachments.cjs` for structural accessibility, citation, route-selection, source-location, and original-file backup checks. Manually exercise add, edit, delete, import, export, packet generation, keyboard navigation, and mobile layout before a release. The static audit is not a screen-reader test. Browser automation remains to be added.
 
 ## Contributing
 
