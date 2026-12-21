@@ -2,7 +2,7 @@
 
 Updated 2026-12-20. This is a product plan, not a statement that all listed features exist. The starting point is the [v0.1.0 browser app](README.md): manually pasted evidence, sourced events, an editable Markdown packet, and local JSON backup.
 
-**Stage labels:** `v0.1.0` = prototype; `P0` completion = MVP, including Claude, Gemini Apps, and ChatGPT/OpenAI decision routes; `P1` = complete appeal cycle; `P2` = additional playbooks and collaboration. The main branch has begun P0, but P0 exit criteria are not yet met. Stable citations, claim review, initial AI-service guidance, bounded original-file storage, manual source locations, and explicit user verification flags exist. Real-browser backup validation, route validation against redacted notices, and accessibility review remain.
+**Stage labels:** `v0.1.0` = prototype; `P0` completion = MVP, including Claude, Gemini Apps, and ChatGPT/OpenAI decision routes; `P1` = complete appeal cycle; `P2` = additional playbooks and collaboration. The main branch has begun P0, but P0 exit criteria are not yet met. Stable citations, claim review, initial AI-service guidance, bounded original-file storage, manual source locations, and explicit user verification flags exist. Real-browser backup validation, synthetic notice scenarios checked against official guidance, and accessibility review remain.
 
 ## Product promise
 
@@ -59,7 +59,7 @@ Help a person preserve a defensible record, identify the next available review s
 | Gemini Apps | Distinguish Gemini Apps enforcement from a Google Account restriction and from a blocked response or ordinary availability error. The published Gemini appeal route for a disabled account is the banner or email link; response feedback is a different flow. | Exact banner or notification wording, product and account type, restriction start, and steps already taken. |
 | ChatGPT/OpenAI | Distinguish warning, temporary safety suspension, permanent closure, missed verification, lost login, and API organization issue. Follow the decision-specific notice link or published intake/support fallback; do not present a generic support conversation as an appeal. | Notice, user and organization IDs when available, relevant activity and dates, unauthorized access window, security steps, and request IDs for API issues; do not collect full payment card numbers or security codes. |
 
-The initial route guidance is being built in P0; the richer playbooks remain P2. Test each P0 branch against actual redacted notices and the live form before declaring MVP. Record the official source URL and last checked date. Avoid claiming every restriction is automated; preserve the distinction between a model refusing one response and an account-level decision.
+The initial route guidance is being built in P0; the richer playbooks remain P2. Test each P0 branch with synthetic notice scenarios against published official instructions before declaring MVP. Record the official source URL and last checked date, and identify account-gated entry points that cannot be exercised. Invite volunteer redacted notices after release to improve coverage. Avoid claiming every restriction is automated; preserve the distinction between a model refusing one response and an account-level decision.
 
 ### P3 — Research and systemic redress
 
@@ -68,7 +68,7 @@ The initial route guidance is being built in P0; the richer playbooks remain P2.
 
 ## Validation before expanding scope
 
-Interview 6–10 people across AI-service users, creators, small sellers, and advocates about their last appeal. Ask them to show a redacted notice, the exact form they faced, and what they tried; do not collect originals unnecessarily. Observe whether they can finish a packet using the current build. Measure time to first sourced claim, percentage of claims supported, completion of a usable short form, and whether they retain proof of submission. Validate the three named AI-service routes before declaring MVP; pick further playbooks from observed demand, not platform popularity alone.
+Interview 6–10 people across AI-service users, creators, small sellers, and advocates about their last appeal. Invite safely redacted notices and descriptions of the form they faced; do not collect originals unnecessarily. Observe whether they can finish a packet using the current build. Measure time to first sourced claim, percentage of claims supported, completion of a usable short form, and whether they retain proof of submission. Validate the three named AI-service routes against official instructions and synthetic cases for MVP; use volunteer examples to refine them afterward. Pick further playbooks from observed demand, not platform popularity alone.
 
 ## Risks and product constraints
 
