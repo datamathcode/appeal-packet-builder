@@ -9,8 +9,9 @@ const el = id => {
   return elements.get(id);
 };
 let saved;
+let failSave = false;
 const context = { document: { getElementById: el, addEventListener() {} }, localStorage: {
-  getItem() { return saved || null; }, setItem(_, value) { saved = value; }, removeItem() { saved = null; },
+  getItem() { return saved || null; }, setItem(_, value) { if (failSave) throw Error('quota'); saved = value; }, removeItem() { saved = null; },
 }, crypto: require('node:crypto').webcrypto, btoa, atob, TextDecoder, setTimeout() {}, confirm() { return true; } };
 vm.runInNewContext(script, context);
 
@@ -46,5 +47,13 @@ vm.runInNewContext(script, context);
   el('sourceFile').files = [{ name: 'huge.pdf', size: 750001 }];
   await el('addSource').onclick();
   assert.equal(saved, imported, 'oversized original must leave the saved case unchanged');
+
+  el('sourceTitle').value = 'Within limit, no storage room';
+  el('sourceText').value = 'Manual evidence';
+  el('sourceFile').files = [];
+  failSave = true;
+  await el('addSource').onclick();
+  failSave = false;
+  assert.equal(saved, imported, 'storage quota failure must leave the saved case unchanged');
   console.log('Attachment backup and integrity smoke test passed');
 })().catch(error => { console.error(error); process.exitCode = 1; });
