@@ -21,9 +21,18 @@ const context = {
 };
 vm.runInNewContext(script, context);
 for (const [service, decision, expected] of [
+  ['claude', 'banned', 'appeal form'],
   ['claude', 'organization', 'Request a review'],
+  ['claude', 'warning', 'usersafety@anthropic.com'],
+  ['claude', 'other', 'support guidance'],
   ['gemini', 'disabled', 'notification banner'],
+  ['gemini', 'response', 'response feedback'],
+  ['gemini', 'other', 'No route is assumed'],
+  ['openai', 'warning', 'warning email'],
   ['openai', 'temporary', 'suspension email'],
+  ['openai', 'closure', 'closure email'],
+  ['openai', 'security', 'different route'],
+  ['openai', 'other', 'support guidance'],
 ]) {
   element('guideService').value = service;
   element('guideService').onchange();
