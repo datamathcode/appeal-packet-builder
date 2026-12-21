@@ -13,7 +13,7 @@ Turn platform notices, correspondence, and dated events into a sourced timeline 
 - Links timeline events to sources and flags recollections without documentary support.
 - Gives evidence persistent citation IDs and lets users review claims against cited excerpts on the current main branch.
 - Offers a choice of AI-service decision types and links to the provider's published review guidance, while recording the route stated in the user's own notice.
-- Records country or region, account type, prior appeal attempts, and the location of supporting excerpts in originals.
+- Records country or region, account type, prior appeal attempts, and the location of supporting excerpts in originals. Evidence can be marked as compared with the original; unverified items stay visible in the gaps list and packet.
 - Generates an editable Markdown packet with a timeline, request, and evidence index.
 - Saves the working draft in browser storage; exports Markdown and portable JSON.
 
