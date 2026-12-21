@@ -10,6 +10,7 @@
 - A casework-inspired interface with clearer typography, evidence emphasis, responsive layout, and reduced-motion support.
 - Small original-file attachments for evidence with SHA-256 checksums, text/email draft extraction, download, and checksum-checked JSON restore.
 - Case context and manual location references for original evidence and claim excerpts; descriptive labels for repeated list actions.
+- A static audit for form labels, offline assets, status announcements, and reduced-motion support.
 
 ## [0.1.0] - 2026-12-20
 
