@@ -1,0 +1,27 @@
+# Contributing
+
+Appeal Packet Builder welcomes bug reports, accessibility feedback, code, and examples of platform decision notices or screenshots. Examples from Claude, Gemini, and ChatGPT are especially useful for checking the MVP routes; notices from other platforms help shape later playbooks. You may also describe the flow without sharing an image.
+
+## Share a redacted notice
+
+Open a GitHub issue with the platform, decision type, approximate date, region, the appeal link or instructions shown, and what happened when you followed them. Paste only the wording needed to understand the route. If you attach a screenshot, make a new flattened image with redactions permanently applied, then inspect that image at full size before uploading. Cropping alone may leave sensitive context; opaque boxes in an editable document may be removable.
+
+Remove names, handles, email addresses, phone numbers, account or case IDs, addresses, payment details, private messages, third-party identities, and any content you do not want public. Check filenames, browser tabs, notifications, QR codes, URLs with tokens, and image metadata. Never post passwords, one-time codes, session tokens, unredacted notices, full case JSON backups, or originals containing other people's information. Public issues and their attachments can be copied and indexed. If you cannot safely redact an example, submit a text description instead.
+
+Suggested issue format:
+
+```text
+Platform and product:
+Decision type (warning, suspension, removal, etc.):
+Approximate notice date and region:
+Appeal route or deadline stated in the notice:
+What was confusing or blocked:
+Official help URL, if available:
+Redacted excerpt or screenshot (optional):
+```
+
+We may summarize contributed examples in tests or documentation without retaining identifying material. A volunteer notice shows one route at one time; maintainers should corroborate changing rules against official provider guidance and mark unknowns rather than infer eligibility or deadlines. Do not submit an appeal on someone else's behalf through this project.
+
+## Code and documentation
+
+Open an issue for a user problem or submit a focused pull request. Run `node tests/static-audit.cjs`, `node tests/smoke.cjs`, and `node tests/attachments.cjs`. Keep the app usable offline, keep evidence in the user's browser unless they explicitly export it, and preserve visible distinctions between a notice, a recollection, and an inference. Do not imply legal advice or a guaranteed outcome.
