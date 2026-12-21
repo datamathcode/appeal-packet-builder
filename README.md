@@ -36,6 +36,7 @@ This repository has one standalone HTML file with embedded CSS and vanilla JavaS
 | `appeal-packet-builder.html` | Complete client-side application |
 | `CHANGELOG.md` | Release history |
 | `ROADMAP.md` | MVP boundary and later stages |
+| `MVP_GATE.md` | Release criteria and current verification status |
 | `UI_RESEARCH.md` | Free UI library review and visual direction |
 | `tests/smoke.cjs` | Citation and claim integrity smoke test |
 | `tests/attachments.cjs` | Original-file backup and checksum smoke test |
