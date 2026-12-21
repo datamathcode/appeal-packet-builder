@@ -4,7 +4,7 @@ Target: 2026-12-21 07:59 America/New_York. This checklist records observations, 
 
 | Gate | Current evidence | State |
 | --- | --- | --- |
-| Original evidence can be attached and backed up | PDF, image, text, and EML files up to 750 KB; SHA-256 and Base64 in JSON; test covers EML recovery, tampering, oversize, and quota rollback | Partial: PDF/image real-browser round trip untested |
+| Original evidence can be attached and backed up | PDF, image, text, and EML files up to 750 KB; SHA-256 and Base64 in JSON; synthetic EML, PDF, and PNG backup/import tests plus tampering, oversize, and quota rollback | Partial: real-browser round trip untested |
 | Excerpts and claims are traceable | Stable source IDs, exact quote match to stored excerpt, manual original location, verified-against-original flag, gap warnings | Partial: user verification is required; no independent source authentication |
 | Claude, Gemini Apps, and ChatGPT/OpenAI route guide | All coded branches exercised by synthetic selection test; official guidance rechecked 2026-12-20 | Partial: real notice and provider entry-point validation pending |
 | Backup and migration | Legacy normalization, attachment checksum rejection, storage limit rollback in smoke tests | Partial: full real-browser import/export and profile persistence untested |
