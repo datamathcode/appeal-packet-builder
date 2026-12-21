@@ -48,12 +48,27 @@ vm.runInNewContext(script, context);
   await el('addSource').onclick();
   assert.equal(saved, imported, 'oversized original must leave the saved case unchanged');
 
+  for (const [name, content] of [['notice.pdf', '%PDF-1.4\nSynthetic fixture'], ['screen.png', '\x89PNG\r\nSynthetic fixture']]) {
+    const fileBytes = new TextEncoder().encode(content);
+    el('sourceTitle').value = name;
+    el('sourceText').value = `Manually checked description of ${name}`;
+    el('sourceFile').files = [{ name, size: fileBytes.length, arrayBuffer: async () => fileBytes.buffer }];
+    await el('addSource').onclick();
+    const current = JSON.parse(saved);
+    assert.equal(Buffer.from(current.sources.at(-1).file.base64, 'base64').toString(), content);
+  }
+  const allOriginals = saved;
+  el('importFile').files = [{ text: async () => allOriginals }];
+  await el('importFile').onchange({ target: el('importFile') });
+  assert.equal(JSON.parse(saved).sources.length, 3, 'all three originals survive import');
+  const beforeQuota = saved;
+
   el('sourceTitle').value = 'Within limit, no storage room';
   el('sourceText').value = 'Manual evidence';
   el('sourceFile').files = [];
   failSave = true;
   await el('addSource').onclick();
   failSave = false;
-  assert.equal(saved, imported, 'storage quota failure must leave the saved case unchanged');
+  assert.equal(saved, beforeQuota, 'storage quota failure must leave originals unchanged');
   console.log('Attachment backup and integrity smoke test passed');
 })().catch(error => { console.error(error); process.exitCode = 1; });
