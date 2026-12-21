@@ -9,14 +9,14 @@ Turn platform notices, correspondence, and dated events into a sourced timeline 
 ## What it does
 
 - Records the decision, account reference, requested resolution, and known deadline.
-- Keeps excerpts or descriptions of notices and correspondence in a numbered evidence index.
+- Keeps excerpts or descriptions of notices and correspondence in a numbered evidence index. The current main branch can attach a local PDF, image, text, or email original up to 750 KB to an evidence item, record its SHA-256, and include its bytes in the JSON backup.
 - Links timeline events to sources and flags recollections without documentary support.
 - Gives evidence persistent citation IDs and lets users review claims against cited excerpts on the current main branch.
 - Offers a choice of AI-service decision types and links to the provider's published review guidance, while recording the route stated in the user's own notice.
 - Generates an editable Markdown packet with a timeline, request, and evidence index.
 - Saves the working draft in browser storage; exports Markdown and portable JSON.
 
-The app does not read uploaded PDFs or emails, verify evidence, look up platform policy, or send appeals. The user pastes the relevant excerpts and checks the packet against original documents.
+The app offers draft text from small `.txt` and `.eml` files. It does not extract PDF text, run OCR on images, verify the factual content of evidence, or send appeals. The user must review extracted text and manually describe PDFs and images. A checksum detects changes to a backed-up original during import; it does not prove the original is authentic.
 
 See the [feature roadmap](ROADMAP.md) for planned evidence preservation, appeal tracking, and service-specific playbooks, including Claude, Gemini Apps, and ChatGPT/OpenAI.
 
@@ -24,7 +24,7 @@ See the [feature roadmap](ROADMAP.md) for planned evidence preservation, appeal 
 
 Download `appeal-packet-builder.html` and open it in a modern browser. No installation, account, server, API key, or build step is required. Add case details, evidence, and events; then select **Generate from case**. Review and edit the packet before downloading it.
 
-To make a backup, select **Export case .json**. **Import case .json** replaces the current browser draft after confirmation. Keep that JSON private: it contains the pasted evidence and account reference. Downloaded packets also contain case details. Browser storage is specific to the browser profile and can be lost when site data is cleared.
+To make a backup, select **Export case .json**. **Import case .json** replaces the current browser draft after confirmation. Keep that JSON private: it contains pasted evidence, account details, and any attached original files in Base64 form. Downloaded packets contain case details and evidence metadata but do not embed the original attachments. Browser storage is specific to the browser profile and can be lost when site data is cleared. Each attached file is limited to 750 KB and the draft has a 2.5-million-character storage budget; export a backup before adding more evidence.
 
 ## Architecture and development
 
@@ -37,9 +37,10 @@ This repository has one standalone HTML file with embedded CSS and vanilla JavaS
 | `ROADMAP.md` | MVP boundary and later stages |
 | `UI_RESEARCH.md` | Free UI library review and visual direction |
 | `tests/smoke.cjs` | Citation and claim integrity smoke test |
+| `tests/attachments.cjs` | Original-file backup and checksum smoke test |
 | `LICENSE` | MIT license |
 
-Run `node tests/smoke.cjs` for the claim and citation integrity check. Manually exercise add, edit, delete, import, export, packet generation, and mobile layout before a release. Browser automation remains to be added.
+Run `node tests/smoke.cjs` and `node tests/attachments.cjs` for citation and original-file backup checks. Manually exercise add, edit, delete, import, export, packet generation, and mobile layout before a release. Browser automation remains to be added.
 
 ## Contributing
 
