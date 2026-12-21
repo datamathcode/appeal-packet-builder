@@ -2,7 +2,7 @@
 
 **Stage: prototype (`v0.1.0` released); MVP (`P0`) in progress.** The current main branch includes early MVP work and is not a completed MVP.
 
-The MVP scope includes decision-specific route guidance for Claude, Gemini Apps, and ChatGPT/OpenAI. The current main branch offers an initial official-source-linked guide; it still needs validation against real redacted notices before the MVP gate is met.
+The MVP scope includes decision-specific route guidance for Claude, Gemini Apps, and ChatGPT/OpenAI. The current main branch offers an initial guide linked to official instructions. MVP route testing uses published instructions and synthetic notices; volunteer notices can improve coverage after release.
 
 Turn platform notices, correspondence, and dated events into a sourced timeline and an editable appeal packet. Designed for creators, small businesses, and advocacy groups dealing with an automated platform decision.
 
@@ -37,6 +37,7 @@ This repository has one standalone HTML file with embedded CSS and vanilla JavaS
 | `CHANGELOG.md` | Release history |
 | `ROADMAP.md` | MVP boundary and later stages |
 | `MVP_GATE.md` | Release criteria and current verification status |
+| `CONTRIBUTING.md` | Contribution and safe notice-submission guide |
 | `UI_RESEARCH.md` | Free UI library review and visual direction |
 | `tests/smoke.cjs` | Citation and claim integrity smoke test |
 | `tests/attachments.cjs` | Original-file backup and checksum smoke test |
@@ -47,7 +48,7 @@ Run `node tests/static-audit.cjs`, `node tests/smoke.cjs`, and `node tests/attac
 
 ## Contributing
 
-Open an issue describing the user problem or submit a focused pull request. Keep factual claims tied to visible evidence, make unverified recollections explicit, and avoid implying that the app provides legal advice or guarantees a platform outcome. Preserve a workflow that works offline and does not transmit private case records.
+We welcome decision notices and redacted screenshots from any platform to improve route coverage, as well as bug reports and focused pull requests. Read [CONTRIBUTING.md](CONTRIBUTING.md) before sharing examples. Public GitHub issues are visible to everyone: remove personal details, account identifiers, private content, and hidden screenshot metadata first. Do not upload unredacted originals or case backups.
 
 ## License
 
