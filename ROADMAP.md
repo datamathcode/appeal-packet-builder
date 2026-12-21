@@ -2,7 +2,7 @@
 
 Updated 2026-12-20. This is a product plan, not a statement that all listed features exist. The starting point is the [v0.1.0 browser app](README.md): manually pasted evidence, sourced events, an editable Markdown packet, and local JSON backup.
 
-**Stage labels:** `v0.1.0` = prototype; `P0` completion = MVP, including Claude, Gemini Apps, and ChatGPT/OpenAI decision routes; `P1` = complete appeal cycle; `P2` = additional playbooks and collaboration. The main branch has begun P0, but P0 exit criteria are not yet met. Stable citations, claim review, and initial official-source-linked AI-service guidance exist. Original-file intake, verified extraction, route validation against redacted notices, round-trip tests, and accessibility review remain.
+**Stage labels:** `v0.1.0` = prototype; `P0` completion = MVP, including Claude, Gemini Apps, and ChatGPT/OpenAI decision routes; `P1` = complete appeal cycle; `P2` = additional playbooks and collaboration. The main branch has begun P0, but P0 exit criteria are not yet met. Stable citations, claim review, initial AI-service guidance, and bounded original-file storage exist. PDF/image extraction or manual verification of source spans, full backup validation, route validation against redacted notices, and accessibility review remain.
 
 ## Product promise
 
