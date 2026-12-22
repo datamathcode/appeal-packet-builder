@@ -25,3 +25,11 @@ We may summarize contributed examples in tests or documentation without retainin
 ## Code and documentation
 
 Open an issue for a user problem or submit a focused pull request. Run `npm ci`, then `npm run build` and `npm test` — the Vitest suite includes the contrast gate (`src/contrast.test.ts`). The built app must make no network requests; keep evidence in the user's browser unless they explicitly export it, and preserve visible distinctions between a notice, a recollection, and an inference. UI changes must use the installed affectUI components: never edit `src/components/ui/` or restyle an item from outside — brand only through the `--aui-*` tokens in `src/index.css` (see [DESIGN.md](DESIGN.md)). Do not imply legal advice or a guaranteed outcome.
+
+## Route guidance re-validation
+
+`tools/revalidate-guides.mjs` re-checks each provider guidance URL in `src/lib/guides.ts` — HTTP status, redirect target, and a SHA-256 fingerprint of the extracted visible text — and compares the results against the committed baseline in `tools/guide-snapshots.json`. The app itself never fetches remotely; this is repo tooling only (zero dependencies, Node ≥ 18).
+
+- `node tools/revalidate-guides.mjs` — compare live pages against the baseline. Exit 0 when clean, 1 on any finding (broken link, content drift, redirect drift, URL change, missing or stale baseline, fetch error), 2 on tooling error. `--json` for machine-readable output.
+- `node tools/revalidate-guides.mjs --update-snapshots` — refresh the baseline; it writes only when every link checks out. Snapshot and `checked`-date updates land through a reviewed pull request, never a direct push to `main` (issue #16).
+- Fingerprinting uses extracted visible text with runs of 9+ digits collapsed: raw help-center HTML carries per-request session tokens and internal ids (measured 2026-12-22), which would report drift on every run; real guidance edits still change the fingerprint.

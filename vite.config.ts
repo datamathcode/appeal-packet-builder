@@ -13,7 +13,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/test/setup.ts',
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'tools/**/*.test.ts'],
     // The aging fixtures are local-calendar math (PR #19 fix): pin the
     // process timezone exactly like the legacy smoke suite did.
     env: { TZ: 'America/New_York' },

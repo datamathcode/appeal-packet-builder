@@ -1,0 +1,139 @@
+import { describe, it, expect } from 'vitest';
+// @ts-expect-error — plain-JS repo tooling, not type-checked by tsc -b (tsconfig includes src only)
+import { parseGuides, compareSnapshots, fingerprint } from './revalidate-guides.mjs';
+
+const FIXTURE = `export const GUIDES: Record<string, Guide> = {
+  claude: {
+    url: 'https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals',
+    checked: '2026-12-20',
+    routes: {},
+  },
+  openai: {
+    url: 'https://help.openai.com/en/articles/10562188',
+    checked: '2026-12-21',
+    routes: {},
+  },
+};`;
+
+const GUIDES = [
+  { service: 'claude', url: 'https://a.example/1', checked: '2026-12-20' },
+  { service: 'openai', url: 'https://b.example/2', checked: '2026-12-21' },
+];
+
+function liveResult(overrides = {}) {
+  return {
+    service: 'claude',
+    url: 'https://a.example/1',
+    checked: '2026-12-20',
+    status: 200,
+    finalUrl: 'https://a.example/1',
+    redirected: false,
+    sha256: 'a'.repeat(64),
+    bytes: 100,
+    fetchedAt: '2026-12-22T00:00:00.000Z',
+    ...overrides,
+  };
+}
+
+function snapshotOf(...results) {
+  return {
+    toolVersion: 1,
+    generatedAt: '2026-12-20T00:00:00.000Z',
+    guides: Object.fromEntries(results.map((r) => [r.service, r])),
+  };
+}
+
+describe('parseGuides (tools/revalidate-guides.mjs)', () => {
+  it('extracts service, url, and checked date from the literal GUIDES table', () => {
+    expect(parseGuides(FIXTURE)).toEqual([
+      { service: 'claude', url: 'https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals', checked: '2026-12-20' },
+      { service: 'openai', url: 'https://help.openai.com/en/articles/10562188', checked: '2026-12-21' },
+    ]);
+  });
+
+  it('returns an empty list for a source without the table (callers treat it as a tooling error)', () => {
+    expect(parseGuides('export const GUIDES = {};')).toEqual([]);
+  });
+});
+
+describe('fingerprint (tools/revalidate-guides.mjs)', () => {
+  it('ignores per-request noise: a volatile 16+ digit id in chrome text does not change the hash', () => {
+    const a = fingerprint('<html><body><nav>main menu 1205006152844391316 true</nav><article>Use the appeal link in the warning email.</article></body></html>');
+    const b = fingerprint('<html><body><nav>main menu 16607304166409243951 true</nav><article>Use the appeal link in the warning email.</article></body></html>');
+    expect(a.sha256).toBe(b.sha256);
+  });
+
+  it('ignores scripts, styles, comments, and markup around the visible text', () => {
+    const a = fingerprint('<html><head><style>.x{color:red}</style><script>var t="abc123";</script></head><body><!-- c --><p>Sign in with the affected account and use the appeal form.</p></body></html>');
+    const b = fingerprint('<html><body><p>Sign in with the affected account and use the appeal form.</p></body></html>');
+    expect(a.sha256).toBe(b.sha256);
+  });
+
+  it('changes when real guidance content changes', () => {
+    const a = fingerprint('<p>Use the appeal link in the warning email.</p>');
+    const b = fingerprint('<p>Use the appeal link in the warning email, then contact usersafety@example.com.</p>');
+    expect(a.sha256).not.toBe(b.sha256);
+  });
+
+  it('keeps short digit runs (dates, phone numbers) verbatim so real edits still drift', () => {
+    const a = fingerprint('<p>Checked March 12, 2026 — call 18005550123.</p>');
+    const b = fingerprint('<p>Checked March 13, 2026 — call 18005550123.</p>');
+    expect(a.sha256).not.toBe(b.sha256);
+  });
+});
+
+describe('compareSnapshots (tools/revalidate-guides.mjs)', () => {
+  const claude = liveResult();
+  const openai = liveResult({ service: 'openai', url: 'https://b.example/2', finalUrl: 'https://b.example/2', sha256: 'b'.repeat(64) });
+
+  it('is clean when statuses, fingerprints, and targets match the baseline', () => {
+    expect(compareSnapshots(GUIDES, [claude, openai], snapshotOf(claude, openai))).toEqual([]);
+  });
+
+  it('flags content drift when the SHA-256 fingerprint changed', () => {
+    const drifted = liveResult({ sha256: 'c'.repeat(64) });
+    const findings = compareSnapshots(GUIDES, [drifted, openai], snapshotOf(claude, openai));
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toMatchObject({ service: 'claude', kind: 'content-drift' });
+  });
+
+  it('flags a broken link when the live status is >= 400', () => {
+    const broken = liveResult({ status: 404 });
+    const findings = compareSnapshots(GUIDES, [broken, openai], snapshotOf(claude, openai));
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toMatchObject({ service: 'claude', kind: 'broken-link' });
+    // A broken link does not also report fingerprint drift.
+    expect(findings.some((f) => f.kind === 'content-drift')).toBe(false);
+  });
+
+  it('flags redirect drift when the final URL moved', () => {
+    const moved = liveResult({ finalUrl: 'https://a.example/moved/1', redirected: true });
+    const findings = compareSnapshots(GUIDES, [moved, openai], snapshotOf(claude, openai));
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toMatchObject({ service: 'claude', kind: 'redirect-drift' });
+  });
+
+  it('flags a URL change in guides.ts against the baseline', () => {
+    const changed = liveResult({ url: 'https://a.example/1-v2' });
+    const findings = compareSnapshots(
+      [{ service: 'claude', url: 'https://a.example/1-v2', checked: '2026-12-20' }, GUIDES[1]],
+      [changed, openai],
+      snapshotOf(claude, openai),
+    );
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toMatchObject({ service: 'claude', kind: 'url-changed' });
+  });
+
+  it('flags a guide that is missing from the baseline', () => {
+    const findings = compareSnapshots(GUIDES, [claude, openai], snapshotOf(claude));
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toMatchObject({ service: 'openai', kind: 'no-snapshot' });
+  });
+
+  it('flags a baseline entry no longer present in guides.ts', () => {
+    const ghost = liveResult({ service: 'ghost', url: 'https://ghost.example/9', finalUrl: 'https://ghost.example/9' });
+    const findings = compareSnapshots(GUIDES, [claude, openai], snapshotOf(claude, openai, ghost));
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toMatchObject({ service: 'ghost', kind: 'stale-baseline' });
+  });
+});
