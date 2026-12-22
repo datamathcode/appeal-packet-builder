@@ -1,6 +1,6 @@
 # UI source review
 
-Checked 2026-12-20. Appeal Packet Builder is a single HTML file with vanilla JavaScript. This review selects design references and possible future dependencies; no third-party component source has been copied into the app.
+Checked 2026-12-20; direction applied 2026-12-20 and rebuilt 2026-12-22 (see [DESIGN.md](DESIGN.md)). Appeal Packet Builder is a single HTML file with vanilla JavaScript. This review selects design references and possible future dependencies; no third-party component source has been copied into the app.
 
 | Source | Free terms and stack | Fit for this product |
 | --- | --- | --- |
@@ -15,8 +15,8 @@ Checked 2026-12-20. Appeal Packet Builder is a single HTML file with vanilla Jav
 
 ## Direction applied
 
-The interface now resembles a casework desk: warm paper surfaces, deep ink and restrained teal, a serif document title, clear numbered sections, compact evidence labels, visible status and warnings, and responsive cards. Motion is limited to button feedback and disabled when reduced motion is requested. These are original styles, so the repo retains its MIT license and no paid package or build system is required.
+The 2026-12-20 pass produced a casework-desk interface: warm paper surfaces, deep ink and restrained teal, a serif document title, numbered sections, and responsive cards. That direction was replaced on 2026-12-22. The directed rebuild pulled from ten free design resources (enumerated in [DESIGN.md](DESIGN.md)) and produced the current civic-precision system: a continuous white document page, structural rules between numbered sections, monospace record markers, semantic chip states, and a WCAG-audited palette. DESIGN.md is the current ledger; the casework desk is history. All styles remain original, the repo retains its MIT license, and no paid package or build system is required.
 
 ## Next visual pass
 
-When original-file intake lands, give each uploaded document a distinct file row with extraction state, citation ID, and original-download control. Then check the app with keyboard navigation, a screen reader, narrow mobile layouts, and actual appeal notices before claiming accessible MVP readiness.
+Evidence rows now carry citation IDs, extraction state, and original-download controls (done). Keyboard navigation and narrow mobile layouts are verified in Chromium (BROWSER_VERIFICATION.md). Still open before claiming accessible MVP readiness: screen-reader review, physical-device mobile checks, cross-browser validation (Firefox, Safari), and testing against actual appeal notices.

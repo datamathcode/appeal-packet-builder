@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Rebuilt the visual system as a civic-precision document layout ([DESIGN.md](DESIGN.md)): a continuous white page with structural rules, monospace record markers for section numbers and citations, semantic chip states (pending, verified, warning), a WCAG-audited palette, and 150–160 ms motion with a reduced-motion kill switch. Removed the eyebrow label, "Private browser draft" badge, cream canvas, and serif display face. No behavior change; all three test suites pass.
 - Import failures now state the specific reason — invalid case JSON, invalid case structure, attachment checksum mismatch, or invalid attachment — while keeping the "No changes made" guarantee. Previously every failure showed the same generic message (issue #5).
 
 ### Added
@@ -13,7 +14,6 @@
 - Persistent evidence citation identifiers, claim-to-source entries, and warnings for missing sources or mismatched quotations.
 - A smoke test for citation behavior after source removal.
 - Initial Claude, Gemini Apps, and ChatGPT/OpenAI decision-route guidance with official references and notice-specific override.
-- A casework-inspired interface with clearer typography, evidence emphasis, responsive layout, and reduced-motion support.
 - Small original-file attachments for evidence with SHA-256 checksums, text/email draft extraction, download, and checksum-checked JSON restore.
 - Case context and manual location references for original evidence and claim excerpts; descriptive labels for repeated list actions.
 - A static audit for form labels, offline assets, status announcements, and reduced-motion support.
