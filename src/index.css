@@ -1,0 +1,67 @@
+/* Appeal Packet Builder — affectUI design tokens (theming.md pattern).
+   The app is dark-only: one :root block carries the audited palette; these ARE the
+   dark values, so no separate dark overrides are needed. <html class="dark">
+   activates every component's built-in dark styles.
+   Palette source: DESIGN.md ledger — every text pair audited >= 4.5:1 and control
+   borders / focus >= 3:1 on 2026-12-22. Blancbot's #22 carry-forward: the rebuild's
+   contrast gate must also cover composite hover/state pairs. */
+:root {
+  /* core (shadcn-mapping set) */
+  --aui-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --aui-ink: #ededed;
+  --aui-muted: #a1a1a6;
+  --aui-placeholder: #a1a1a6;
+  --aui-surface: #19191b;
+  --aui-subtle: #26262a;
+  --aui-overlay: #26262a;
+  --aui-border: #2a2a2e;
+  --aui-border-strong: #6b6b75;
+  --aui-primary: #f4f4f5;
+  --aui-on-primary: #121213;
+  --aui-focus: #7ab0ff;
+
+  /* semantic tones (badge/text accents) — audited fg/soft pairs */
+  --aui-info: #8ab4ff;
+  --aui-info-soft: #16243f;
+  --aui-success: #5fc88a;
+  --aui-success-soft: #123020;
+  --aui-warning: #ffb35c;
+  --aui-warning-soft: #3a2610;
+  --aui-danger: #ff8a7a;
+  --aui-danger-soft: #3b1c14;
+  --aui-red: #ff8a7a;
+  --aui-blue: #8ab4ff;
+
+  /* scale + motion + elevation (affectUI defaults lineage) */
+  --aui-radius-sm: 7px;
+  --aui-radius: 10px;
+  --aui-radius-lg: 16px;
+  --aui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --aui-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -14px rgba(0, 0, 0, 0.55);
+  --aui-shadow-popover: 0 4px 16px -4px rgba(0, 0, 0, 0.5);
+
+  /* app-level (page chrome) */
+  --bg: #111113;
+  --sunken: #141417;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--aui-ink);
+  font-family: var(--aui-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* GridBackground fills its container — give the page wrapper full height */
+.app-grid {
+  min-height: 100vh;
+}
