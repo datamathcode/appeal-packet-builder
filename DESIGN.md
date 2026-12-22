@@ -2,124 +2,138 @@
 
 Updated 2026-12-22. This file records the visual system, why it looks the way it does,
 and what was deliberately rejected. It is a design ledger: change a token here first,
-then in the CSS.
+then in `src/index.css`.
 
 ## Direction
 
-Night Record. An engineered dark record system: the app reads as a case record at
-night — layered slate surfaces, hairline structure, monospace as the record language
-(section numbers, citation chips, packet editor), and one blue reserved for the record
-system (links, primary actions, focus, category chips). The tool serves a person under
-stress preparing an appeal; the design's job is to be calm, legible, and focused, never
-to decorate. Chosen by David on 2026-12-22 from three built and tested options (civic
-precision, Night Record, the case file); see the decision log.
+affectUI, exclusively. On 2026-12-22 David directed a full rebuild — "everything
+exclusively affectUI, no exceptions" — of the app as a React 19 + Vite + TypeScript
+application whose every control is a literal affectUI component installed from the
+official registry. The Night Record era ends here, but its audited palette does not:
+the dark values verified on 2026-12-22 now live in the `--aui-*` token layer that
+brands the components (see Tokens). The look bar from the whole rebuild history still
+applies: current, alive, calm — never a static web-2.0 form.
 
-## Reference lock
+## Stack
 
-The rebuild was directed to pull from ten free design resources. What each contributed:
+- React 19.3 + Vite 8 + TypeScript 7 (strict), Vitest 5 + Testing Library.
+- 23 affectUI **Free** (MIT) items, installed via the shadcn CLI with the
+  `@affectui` registry alias (`npx shadcn@latest add @affectui/<item>`), classic style,
+  one style for the whole app. Components live in `src/components/ui/` and are never
+  edited or restyled from outside (skill rule); branding happens only through
+  `--aui-*` tokens in `src/index.css`, and `<html class="dark">` activates each
+  component's built-in dark styles.
+- Zero runtime dependencies beyond React. Icons are inline SVG elements
+  (`src/ui/icons.tsx`); no icon package, no CSS framework, no network at runtime.
+- Domain logic is pure and dependency-injected (`src/lib/`), so every legacy storage
+  behavior is unit-tested without a DOM (`src/lib/*.test.ts`, `src/test/idb-mock.ts`).
 
-| Resource | What it anchored here |
+## Component map
+
+| Region | affectUI items |
 | --- | --- |
-| emil-design-eng (Kowalski) | Motion rules: named-property transitions on a custom ease-out curve (`cubic-bezier(0.23,1,0.32,1)`), `:active` scale 0.97, `@starting-style` entrances from `translateY(4px)` + opacity, never `transition: all`, never `scale(0)`, no animation on keyboard-initiated actions |
-| libraries.dev skill | Considered and recorded as not applicable: its nine effect libraries are React packages; this app is dependency-free vanilla HTML and must stay so (offline audit). Its "design systems are code" framing still informed the token-first CSS |
-| frontend-design (Anthropic) | Anti-slop rules: no eyebrow, no badge, no cream+serif cluster, no identical-card kit, no decorative numbering (the numbers are a true sequence); subject grounding — the record/case language comes from what the tool actually is |
-| taste-skill | One dominant idea (the record system), everything else quiet; "taste is trained"; no decorative rules, marks, or invented chrome |
-| impeccable | Detector discipline applied: no status-chip soup (four semantic chip states, each carrying text), no side-tab borders, no cards-in-cards, no pulsing dots; findings verified, not vibes |
-| design-system-patterns (Wshobson) | Primitive → semantic token hierarchy in `:root`; component states as classes (`.tag-pending`, `.tag-verified`, `.tag-warn`); theming architecture — a future light theme is a token swap, not a rewrite |
-| better-interface (Krehel) | Accessibility triggers: visible focus ring on every control, contrast floor, meaning never by color alone, destructive actions get distinct treatment (outlined danger button) |
-| ui-research (Kowalski) | Research before design: conventions checked against real products (Carbon, Linear, GitHub dark) before any CSS was written; three options were built and tested rather than one guessed |
-| adapt (pbakaus) | Responsive rules: `pointer: coarse` touch targets, safe-area insets, `viewport-fit=cover`, no horizontal overflow at 320 px, native widgets stay native |
-| interaction-design (Wshobson) | Timing scale: press feedback 100–160 ms, transitions under the 300 ms cap, reduced motion honored |
-
-Primary references outside the ten: Carbon Design System's dark theme (layered gray
-surfaces, a single interactive blue, high-craft detail) and Linear (restraint: one
-accent, quiet hierarchy, no decorative chrome).
+| Page texture | grid-background |
+| Sections | card (+ CardHeader description carries the legacy muted notes) |
+| Text input | text-field, text-area |
+| Choice input | select, date-picker, checkbox |
+| Actions | button (variants + loading), icon-button, dropdown-menu (row actions behind ⋯) |
+| Confirmations | dialog (edit forms), alert-dialog (all destructive/replace confirms — `window.confirm` is gone) |
+| Records | badge (status, counts), separator (row hairlines), empty-state |
+| Feedback | notification-stack (replaces the legacy `#status` live region), hover-card (citation previews), tooltip |
+| Raw control wrapping | form-field (the file picker: Button + hidden input + Badge) |
+| Citations | app-level mono chips (`[S1]`), styled on tokens — the record language carried from Night Record |
 
 ## Tokens
 
-All text pairs verified ≥ 4.5:1 (WCAG AA); control borders ≥ 3:1. Exact ratios
-re-audited on the Night Record head, 2026-12-22.
+Dark-only: the `:root` block in `src/index.css` **is** the dark palette. Values are the
+audited 2026-12-22 set (0 WCAG fails at audit time), now expressed as `--aui-*`:
 
-| Token | Value | Use | Contrast |
-| --- | --- | --- | --- |
-| `--bg` | `#15181d` | Page canvas (blue-slate, not near-black) | — |
-| `--surface` | `#1c2026` | Cards, secondary buttons, file-input button | — |
-| `--sunken` | `#1a1e24` | Inputs, packet editor | — |
-| `--surf2` | `#232830` | Chips | — |
-| `--hairline` | `#343a43` | Decorative structure rules | — (decorative) |
-| `--text` | `#e9ecef` | Primary text | 15.0:1 on `--bg`; 14.1:1 on `--sunken` |
-| `--muted` | `#a8b0ba` | Secondary text, placeholders | 8.1:1 on `--bg`; 7.6:1 on `--sunken` |
-| `--line` | `#666f7b` | Control borders | 3.5:1 / 3.2:1 / 3.3:1 on bg / surface / sunken |
-| `--accent` | `#6ba3ff` | Links, primary buttons, focus chips | 7.0:1 (`--on-accent` text on it); 7.0:1 as link on `--bg`; 5.9:1 on `--surf2` |
-| `--accent-hover` | `#8db8ff` | Hover state | 8.8:1 on `--bg` |
-| `--on-accent` | `#15181d` | Text on accent | — (paired above) |
-| `--green` / `--green-surface` | `#7dd3a0` / `#1d3327` | Verified chip; `#status` feedback | 7.5:1 |
-| `--amber` / `--amber-surface` | `#e8c476` / `#33290f` | Warnings, `MISSING SOURCE`, advisory box | 8.6:1 |
-| `--red` / `--red-surface` | `#f28b82` / `#2a1a1a` | Destructive actions | 7.5:1 on `--bg`; 7.0:1 on `--red-surface` |
-| `--focus` | `#8ab4f8` | Focus ring (3px solid, offset 2px) | 8.4:1 against `--bg` (≥ 3:1 required) |
+| Token | Value | Role |
+| --- | --- | --- |
+| `--bg` / `--sunken` | `#111113` / `#141417` | page canvas, sunken areas (app-level) |
+| `--aui-surface` | `#19191b` | cards |
+| `--aui-subtle` / `--aui-overlay` | `#26262a` | raised surfaces, popovers |
+| `--aui-ink` | `#ededed` | primary text |
+| `--aui-muted` / `--aui-placeholder` | `#a1a1a6` | secondary text, placeholders |
+| `--aui-border` | `#2a2a2e` | decorative structure only |
+| `--aui-border-strong` | `#6b6b75` | control borders (≥ 3:1 on bg/surface/sunken) |
+| `--aui-primary` / `--aui-on-primary` | `#f4f4f5` / `#121213` | primary buttons |
+| `--aui-focus` | `#7ab0ff` | focus ring |
+| `--aui-info` / `-soft` | `#8ab4ff` / `#16243f` | info accent, citation-adjacent chips |
+| `--aui-success` / `-soft` | `#5fc88a` / `#123020` | verified |
+| `--aui-warning` / `-soft` | `#ffb35c` / `#3a2610` | pending, aging, gaps, warn boxes |
+| `--aui-danger` / `-soft` | `#ff8a7a` / `#3b1c14` | destructive |
+| `--aui-red` / `--aui-blue` | `#ff8a7a` / `#8ab4ff` | component aliases |
+| radius / ease / shadows | affectUI default lineage | `--aui-radius*`, `--aui-ease`, `--aui-shadow-*` |
+
+Contrast is enforced by `src/contrast.test.ts` (runs with the suite): 23 text pairs
+≥ 4.5:1, 5 border/focus pairs ≥ 3:1, plus a coverage assertion that every `--aui-*`
+token the installed components reference is defined — the palette cannot drift
+silently. **Composite hover/state pairs** (Blancbot's PR #22 finding) are computed
+inside component styles and cannot be resolved statically; they are verified as
+computed styles in the browser pass (BROWSER_VERIFICATION.md, pass 23, pending).
 
 ## Decisions
 
-- **Dark is the P0 theme, not a toggle.** David chose Night Record from three built
-  options. The semantic token layer keeps a future light theme a token swap
-  (design-system-patterns), so the choice is not a dead end.
-- **Blue is reserved for the record system.** Links, primary actions, focus, and
-  category chips. State colors (green, amber, red) never double as decoration, and
-  chip text always carries the meaning — color never alone.
-- **Monospace is the record language,** carried over from the civic rebuild: section
-  numbers, citation chips (`[S1]`), and the packet editor share `ui-monospace`.
-  Section numbers are muted, not accent: static markers must not compete with
-  interactive elements.
-- **The canvas is blue-slate `#15181d`, not near-black.** `#0B0B0B`/`#111` tints are a
-  flagged template default; layered surfaces (`--surface`, `--sunken`, `--surf2`)
-  carry hierarchy instead of shadows-as-elevation.
-- **Hairline rules carry structure.** No cards-in-cards, no side-tab accents, no
-  gradient washes.
-- **Native widgets stay native.** Date inputs and file pickers use platform rendering
-  (adapt: platform-first, zero dependencies). The file input's button is styled via
-  `::file-selector-button`; browsers without the pseudo-element degrade gracefully.
-- **Motion is feedback, not decoration.** 160 ms ease-out on hover and press,
-  `@starting-style` entrance on list items, `::selection` restyled to the accent (an
-  unseen detail), everything off under `prefers-reduced-motion: reduce` (verified:
-  transitions compute to 0s).
-- **Webfonts and icon sets remain forbidden** by the offline, dependency-free contract
-  (`tests/static-audit.cjs` asserts no remote assets). System stacks only
-  (`ui-sans-serif` / `ui-monospace`, confirmed in computed styles).
+- **affectUI exclusivity.** Every control that has an affectUI item uses the literal
+  installed item. No hand-built equivalents, no restyling items from outside, no
+  Tailwind wrappers — branding only through tokens.
+- **Free items only.** David's 2026-12-22 call: no Pro purchase, no `AFFECTUI_TOKEN`,
+  no MCP server. Pro gaps are disclosed once (below) and covered with free
+  assemblies. Pricing: https://www.affectui.com/pricing.
+- **Dark-only.** One palette, no toggle; the token layer keeps a future light theme a
+  value swap.
+- **`window.confirm` and `prompt` are gone.** Every confirmation is an
+  alert-dialog with the legacy question verbatim; edits open a real dialog form
+  (the legacy app used three stacked `prompt()` calls).
+- **One badge per row** (skill rule): the verification state carries the color;
+  ref/type/date are quiet chips and text.
+- **Row actions live behind one ⋯ dropdown-menu** (Edit / Download original /
+  Remove-danger) — the affectUI pattern for actions on one thing.
+- **The notice stack replaces the legacy status region**, with severity badges:
+  success auto-dismiss, errors and partial failures persist until dismissed.
+- **Motion stays as the items ship it** — reduced-motion support is built into every
+  affectUI item; the app adds none of its own.
+
+### Pro gaps, disclosed (free substitutes used)
+
+| Pro item | Free substitute here |
+| --- | --- |
+| dropzone | form-field + Button + hidden input + Badge (Evidence file row) |
+| toaster | notification-stack |
+| data-table | card rows with separator hairlines |
+| app-shell screens | assembled page (this app is one page) |
+| stepper-form | not forced; the gaps list carries pre-submission review |
+| command-menu | not needed at this size |
 
 ## Rejected
 
-- **Civic precision (white document):** built, tested, and merged (PR #10 `3fd3daf`,
-  comment fix #11 `768b703`), then superseded by David's choice of Night Record. Kept
-  in git history; its ledger content is preserved in the decision log below.
-- **The case file (manila folder tabs + exhibit stamps):** built and tested; rejected —
-  the highest costume risk for a tool used under stress. Vision review flagged the
-  folder tabs as decorative even after strengthening them.
-- **Carbon's exact gray ramp (`#161616` family):** too close to the flagged near-black
-  defaults; shifted to blue-slate with layered surfaces.
-- **A single acid-green or vermilion accent on dark:** a flagged AI-slop combination;
-  the calm blue `#6ba3ff` replaced it.
-- **Light-theme toggle in P0:** scope. The token layer is ready for it.
-- **libraries.dev effect libraries:** dependency violation (React packages) in a
-  single-file vanilla app.
-- **Stepper or progress sidebar:** the workflow is not strictly linear — evidence,
-  timeline, and claims are independent — and a sidebar rail fights the single-file
-  offline constraint and mobile stacking. The numbered sections plus hairlines carry
-  the sequence.
+- **Night Record (2026-12-22):** the engineered dark record system — its palette is
+  carried into the token layer, its chrome is replaced by affectUI items. Chosen by
+  David from three built options; superseded by the exclusivity rebuild the same day.
+- **Civic precision / the case file:** built, tested, rejected (see decision log).
+- **Path A — single-file "Affect Console" (PR #22, branch `ui/affect-console`):**
+  hand-built CSS on affectUI's design language. Closed unmerged as superseded by
+  Path B. Blancbot's review findings (composite hover contrast, stale docs) were
+  carried into issue #23 and are addressed here: the contrast gate covers token
+  pairs statically and composites in the browser pass; the docs are rewritten.
+- **Kobra free tier / BoardUI / beUI / Bencho:** license or fit issues — see
+  UI_RESEARCH.md.
+- **Stepper or progress sidebar:** the workflow is not strictly linear; numbered
+  sections + hairlines carry the sequence (carried from the Night Record ledger).
+- **Icon packages:** inline SVG keeps the dependency count at React alone.
 
 ## Verification
 
-- Three Node suites pass on the Night Record head (static audit: 28 form controls,
-  labels, offline assets; smoke; attachments), as they did for all three options
-  before selection.
-- Chromium pass 20 (BROWSER_VERIFICATION.md): canvas computes `rgb(21, 24, 29)`;
-  keyboard `:focus-visible` ring (3px solid `rgb(138, 180, 248)`) confirmed with real
-  Tab presses; category, pending, and verified chips render in their audited colors;
-  packet editor computes `rgb(26, 30, 36)` with `rgb(233, 236, 239)` text; toolbar
-  actions on one row at 1280 px; no horizontal overflow at 320/390/768 px; emulated
-  reduced motion computes transitions to 0s.
-- Screenshots of all three options were reviewed at 1280 and 390 px; the case-file
-  option's tab strengthening and the Night Record vision review ("professional… does
-  not look like a broken dark mode") are recorded in the session log.
+- 95 Vitest tests: the ported logic contract (route table, fixed-clock aging,
+  validateFile, normalize/cite/gaps, packet template, the 23-scenario hybrid storage
+  suite), the app boot test (seven sections, legacy copy, gaps, empty states,
+  packet accessible name), and the contrast gate above. `tsc -b` + `vite build`
+  green. CI runs install → build → test on PRs and pushes.
+- Passes 1–22 in BROWSER_VERIFICATION.md verified the **legacy single-file app**
+  (now in `legacy/`). They are not evidence for this stack. **Pass 23 (pending):**
+  the React app in a real browser — IndexedDB round trips, computed hover/state
+  contrast, layout at 320/390/768 px, keyboard walk, reduced motion.
 
 ## Decision log
 
@@ -132,3 +146,13 @@ re-audited on the Night Record head, 2026-12-22.
 - **2026-12-22:** three built and tested options presented for David's choice —
   A civic precision, B Night Record, C the case file. David chose B. Night Record
   applied on branch `ui/night-record`.
+- **2026-12-22:** Path A — the audited palette re-expressed as affectUI's design
+  language inside the single file, with a 30-pair contrast gate (branch
+  `ui/affect-console`, PR #22). Reviewed CHANGES_REQUESTED (composite hover pair),
+  closed unmerged as superseded.
+- **2026-12-22:** Path B — David: "I want everything to be exclusively affectUI, no
+  exceptions… break the contract if necessary." React 19 + Vite + TS rebuild on 23
+  installed affectUI Free items (issue #23, branch `feat/affectui-react`); the
+  offline/single-file contract is lifted, the legacy app moves to `legacy/`, and the
+  audited palette becomes the `--aui-*` token layer. Free-only confirmed the same
+  day: no Pro, no token, no MCP.

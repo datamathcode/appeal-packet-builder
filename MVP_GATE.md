@@ -2,6 +2,8 @@
 
 Target: 2026-12-21 07:59 America/New_York. This checklist records observations, not promises. The `v0.1.0` tag remains a prototype until a separate MVP release is verified.
 
+**Scope note (2026-12-22):** the app was rebuilt as a React application on affectUI Free components (issue #23, branch `feat/affectui-react`). Every evidence row below was recorded against the previous single-file app; the behavior was ported and is unit-tested (95 Vitest tests including the hybrid-storage contract and the contrast gate), but browser verification of the new stack — pass 23 — is pending. No gate below may be advanced on the strength of the rebuild until pass 23 re-verifies it in a real browser.
+
 | Gate | Current evidence | State |
 | --- | --- | --- |
 | Original evidence can be attached and backed up | PDF, image, text, and EML files up to 750 KB; SHA-256 and Base64 in JSON; synthetic EML, PDF, and PNG backup/import tests plus tampering, oversize, and quota rollback; 2026-12-22 Chromium round trips for PNG, TXT, and PDF originals passed, and the EML round trip including a byte-identical Download original passed (BROWSER_VERIFICATION.md passes 4–6, 9, 11, 18); pass 21 re-ran a PNG original in real Firefox 162.0.1 with a byte-identical Download original (BROWSER_VERIFICATION.md pass 21); pass 22 completed Firefox byte-identical round trips for TXT, EML, and PDF originals — all four original types are now byte-identical in a second browser — and verified the two-step draft extraction (BROWSER_VERIFICATION.md pass 22) | Partial: Safari remains untested in a second browser |
