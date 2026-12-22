@@ -53,15 +53,22 @@ export default function App() {
   dataRef.current = data;
 
   const [notices, setNotices] = useState<Notice[]>([]);
+  const [announcement, setAnnouncement] = useState('');
   const noticeSeq = useRef(0);
 
   const notify = useCallback((message: string, opts: NotifyOptions = {}) => {
     if (!message) return;
     const id = `notice-${++noticeSeq.current}`;
+    const title = opts.title ?? 'Appeal Packet Builder';
     setNotices((ns) => [
       ...ns.slice(-2),
-      { id, badge: opts.badge ?? 'Notice', title: opts.title ?? 'Appeal Packet Builder', text: message },
+      { id, badge: opts.badge ?? 'Notice', title, text: message },
     ]);
+    // Issue #25: mirror the new notice into the hidden live region so
+    // assistive technology announces status changes — the vendored
+    // NotificationStack renders no aria-live and must not be edited. Written
+    // on add only, so auto-dismissal never re-announces an older notice.
+    setAnnouncement(`${title}. ${message}`);
     if (!opts.persistent) {
       setTimeout(() => setNotices((ns) => ns.filter((n) => n.id !== id)), 6500);
     }
@@ -283,6 +290,8 @@ export default function App() {
 
   return (
     <GridBackground className="app-grid" size={34} speed={6} direction="diagonal" fade={80}>
+      {/* Issue #25: hidden live region mirroring the latest notification. */}
+      <div aria-live="polite" role="status" className="sr-only">{announcement}</div>
       <NotificationStack
         notices={notices}
         onDismiss={(n) => setNotices((ns) => ns.filter((x) => x.id !== n.id))}
