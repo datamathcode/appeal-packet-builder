@@ -15,7 +15,7 @@ Checked 2026-12-20; direction applied 2026-12-20 and rebuilt 2026-12-22 (see [DE
 
 ## Direction applied
 
-The 2026-12-20 pass produced a casework-desk interface: warm paper surfaces, deep ink and restrained teal, a serif document title, numbered sections, and responsive cards. That direction was replaced on 2026-12-22. The directed rebuild pulled from ten free design resources (enumerated in [DESIGN.md](DESIGN.md)) and produced the current civic-precision system: a continuous white document page, structural rules between numbered sections, monospace record markers, semantic chip states, and a WCAG-audited palette. DESIGN.md is the current ledger; the casework desk is history. All styles remain original, the repo retains its MIT license, and no paid package or build system is required.
+The 2026-12-20 pass produced a casework-desk interface: warm paper surfaces, deep ink and restrained teal, a serif document title, numbered sections, and responsive cards. That direction was replaced on 2026-12-22 by a rebuild drawn from ten free design resources (civic precision). That rebuild was itself superseded the same day: three built and tested options — civic precision, Night Record, and the case file — were presented, and David chose Night Record, an engineered dark record system. DESIGN.md is the current ledger; the casework desk and civic precision are history. All styles remain original, the repo retains its MIT license, and no paid package or build system is required.
 
 ## Next visual pass
 
