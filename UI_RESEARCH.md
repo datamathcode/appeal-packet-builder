@@ -19,4 +19,4 @@ The 2026-12-20 pass produced a casework-desk interface: warm paper surfaces, dee
 
 ## Next visual pass
 
-Evidence rows now carry citation IDs, extraction state, and original-download controls (done). Keyboard navigation and narrow mobile layouts are verified in Chromium (BROWSER_VERIFICATION.md). Still open before claiming accessible MVP readiness: screen-reader review, physical-device mobile checks, cross-browser validation (Firefox, Safari), and testing against actual appeal notices.
+Evidence rows now carry citation IDs, extraction state, and original-download controls (done). Keyboard navigation and narrow mobile layouts are verified in Chromium (BROWSER_VERIFICATION.md), and pass 21 (2026-12-22, Cua Space) partially validated real Firefox 162.0.1 and the AT-SPI screen-reader data path with Orca. Still open before claiming accessible MVP readiness: NVDA/VoiceOver speech confirmation, physical-device mobile checks, Safari validation (Firefox is partially covered; its ~500 px minimum window width cannot render true 390/320 px viewports), and testing against actual appeal notices.
