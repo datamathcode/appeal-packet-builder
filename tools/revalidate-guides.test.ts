@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 // @ts-expect-error — plain-JS repo tooling, not type-checked by tsc -b (tsconfig includes src only)
-import { parseGuides, compareSnapshots, fingerprint } from './revalidate-guides.mjs';
+import { parseGuides, compareSnapshots, fingerprint, checkAll } from './revalidate-guides.mjs';
 
 const FIXTURE = `export const GUIDES: Record<string, Guide> = {
   claude: {
@@ -79,6 +79,50 @@ describe('fingerprint (tools/revalidate-guides.mjs)', () => {
     const a = fingerprint('<p>Checked March 12, 2026 — call 18005550123.</p>');
     const b = fingerprint('<p>Checked March 13, 2026 — call 18005550123.</p>');
     expect(a.sha256).not.toBe(b.sha256);
+  });
+
+  it('keeps phone numbers verbatim: an edited 11-digit number changes the hash (Blancbot, PR #31)', () => {
+    const a = fingerprint('<p>Call 18005550123 for assistance.</p>');
+    const b = fingerprint('<p>Call 18005550124 for assistance.</p>');
+    expect(a.sha256).not.toBe(b.sha256);
+  });
+
+  it('keeps E.164-maximum 15-digit numbers verbatim so the longest phone edits still drift', () => {
+    const a = fingerprint('<p>+123****2345</p>');
+    const b = fingerprint('<p>+123****2346</p>');
+    expect(a.sha256).not.toBe(b.sha256);
+  });
+});
+
+describe('checkAll (tools/revalidate-guides.mjs)', () => {
+  const guides = [
+    { service: 'claude', url: 'https://a.example/1', checked: '2026-12-20' },
+    { service: 'openai', url: 'https://b.example/2', checked: '2026-12-21' },
+  ];
+
+  it('collects fetch-error findings through an injected stub, without live network', async () => {
+    const stub = async (g) => {
+      if (g.service === 'claude') throw new Error('network down');
+      return {
+        service: g.service, url: g.url, checked: g.checked, status: 200,
+        finalUrl: g.url, redirected: false, sha256: 'x'.repeat(64),
+        bytes: 1, textBytes: 1, fetchedAt: '2026-12-22T00:00:00.000Z',
+      };
+    };
+    const { results, findings } = await checkAll(guides, stub);
+    expect(results).toHaveLength(1);
+    expect(findings).toEqual([{ service: 'claude', kind: 'fetch-error', detail: 'network down' }]);
+  });
+
+  it('returns every result and no findings when every check succeeds', async () => {
+    const stub = async (g) => ({
+      service: g.service, url: g.url, checked: g.checked, status: 200,
+      finalUrl: g.url, redirected: false, sha256: 'x'.repeat(64),
+      bytes: 1, textBytes: 1, fetchedAt: '2026-12-22T00:00:00.000Z',
+    });
+    const { results, findings } = await checkAll(guides, stub);
+    expect(results).toHaveLength(2);
+    expect(findings).toEqual([]);
   });
 });
 

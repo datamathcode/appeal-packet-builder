@@ -97,8 +97,12 @@ export function compareSnapshots(guides, results, snapshots) {
  * (measured 2026-12-22: per-request session tokens in the raw body on all
  * three pages, and a 16-20-digit internal id in Google's help-center chrome),
  * so hashing raw bytes reports drift on every run. Extracted visible text is
- * stable; collapsing runs of 9+ digits removes the observed id noise while
- * real guidance changes (words, dates, links, emails) still change the hash.
+ * stable; collapsing runs of 16+ digits removes the observed id noise (the
+ * measured ids ran 19-20 digits) while staying above the E.164 maximum of
+ * 15 digits, so phone numbers remain verbatim and real guidance changes
+ * (words, dates, links, emails, phone numbers) still change the hash
+ * (Blancbot, PR #31: a 9-digit threshold collapsed 10-11 digit phone numbers
+ * and made an edited phone number hash identically).
  * Pure; exported for tests.
  */
 export function fingerprint(html) {
@@ -115,8 +119,27 @@ export function fingerprint(html) {
     .replace(/&gt;/g, '>')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/\d{9,}/g, '#');
+    .replace(/\d{16,}/g, '#');
   return { sha256: createHash('sha256').update(text).digest('hex'), textBytes: text.length };
+}
+
+/**
+ * Check every guide, collecting results and fetch-error findings. `checkFn`
+ * is injectable so tests can exercise the fetch-error path without live
+ * network (Blancbot, PR #31). A fetch error is a finding, not a crash:
+ * a transient network blip must not silently pass the gate.
+ */
+export async function checkAll(guides, checkFn = checkGuide) {
+  const results = [];
+  const findings = [];
+  for (const g of guides) {
+    try {
+      results.push(await checkFn(g));
+    } catch (err) {
+      findings.push({ service: g.service, kind: 'fetch-error', detail: err && err.message ? err.message : String(err) });
+    }
+  }
+  return { results, findings };
 }
 
 /** Fetch one guide URL and fingerprint the response. Throws on network errors. */
@@ -171,15 +194,7 @@ async function main(argv) {
     }
   }
 
-  const results = [];
-  const findings = [];
-  for (const g of guides) {
-    try {
-      results.push(await checkGuide(g));
-    } catch (err) {
-      findings.push({ service: g.service, kind: 'fetch-error', detail: err && err.message ? err.message : String(err) });
-    }
-  }
+  const { results, findings } = await checkAll(guides);
 
   if (update) {
     const bad = results.filter((r) => r.status >= 400);
@@ -235,4 +250,11 @@ function report(findings, results, asJson, includeResults) {
   }
 }
 
-main(process.argv.slice(2));
+// CLI entry guard: run only when executed directly, never on import — the
+// test suite imports the pure helpers above (Blancbot, PR #31: an unguarded
+// main() made `npm test` hit the live provider pages and could exit the
+// runner with the CLI's code when fetch failed).
+const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : '';
+if (invokedPath === path.resolve(fileURLToPath(import.meta.url))) {
+  main(process.argv.slice(2));
+}
