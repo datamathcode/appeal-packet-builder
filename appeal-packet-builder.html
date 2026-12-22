@@ -1,181 +1,117 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Appeal Packet Builder</title>
 <style>
-/* Appeal Packet Builder — visual system.
-   Direction: civic precision — the page is a case document, not a card dashboard.
-   Grounded in: USWDS color/contrast guidance (magic numbers, AA 4.5:1 text,
-   3:1 control borders), GOV.UK service-manual structure, emil-design-eng motion
-   rules (ease-out, :active scale 0.97, no hover lift on frequent controls,
-   @starting-style entrances), Anthropic frontend-design anti-slop rules (no cream
-   canvas, no serif display, no eyebrow labels, no badges, no side-tab borders,
-   numbered sections only because the workflow is a true sequence), design-system-
-   patterns token hierarchy (semantic tokens below), better-interface accessibility
-   triggers (visible focus, no color-only state, destructive treatment distinct),
-   adapt responsive rules (pointer:coarse touch targets, safe areas, no hover
-   dependence), interaction-design timing (150-160ms feedback under 300ms cap).
-   Every text/background pair verified >= 4.5:1; control borders >= 3:1.
-   Palette is light-only by design; dark theming is out of P0 scope. */
+/* Appeal Packet Builder — "Night Record" visual system.
+   Direction: an engineered dark record system. The app reads as a case record at
+   night: layered slate surfaces, hairline structure, monospace record language,
+   and one blue reserved for the record system (links, primary action, focus,
+   category chips). Primary reference: Carbon Design System's dark theme (layered
+   grays, a single interactive blue, high-craft detail); restraint borrowed from
+   Linear; motion per emil-design-eng; token hierarchy per design-system-patterns;
+   touch targets and safe areas per adapt. Every text pair audited >= 4.5:1 and
+   control borders >= 3:1 on 2026-12-22 (audited values in DESIGN.md). */
 
 :root{
-  /* semantic tokens */
-  --ink:#1b1f23;            /* 16.6:1 on white — primary text */
-  --ink-soft:#3d454d;       /* 9.7:1 on white — body content */
-  --muted:#4a5560;          /* 7.6:1 on white — helper text */
-  --surface:#ffffff;
-  --surface-sunken:#f8f9fa; /* packet editor surface */
-  --line:#d4d9dd;           /* decorative structure rules */
-  --line-item:#e8ebee;      /* list-row separators */
-  --line-strong:#767d85;    /* control borders, 4.2:1 on white */
-  --line-hover:#565c65;     /* control border hover, 6.7:1 */
-  --accent:#005ea2;         /* federal blue — links, chips, primary actions */
-  --accent-hover:#1a4480;
-  --accent-soft:#e7f2f8;    /* citation chip surface */
-  --success:#00703c;
-  --success-soft:#dcebe2;
-  --warn-surface:#fdf4dc;
-  --warn-text:#5c4a00;      /* 7.9:1 on warn-surface */
-  --warn-line:#8a6d1a;
-  --danger:#b50909;         /* 7.0:1 on white */
-  --danger-soft:#fdf1f0;
-  --status:#1a6445;         /* 7.1:1 on white — #status feedback */
+  --bg:#15181d;
+  --surface:#1c2026;
+  --sunken:#1a1e24;
+  --surf2:#232830;
+  --hairline:#343a43;      /* decorative structure rules */
+  --line:#666f7b;          /* control borders */
+  --line-hover:#8b939d;
+  --text:#e9ecef;
+  --muted:#a8b0ba;
+  --accent:#6ba3ff;
+  --accent-hover:#8db8ff;
+  --on-accent:#15181d;
+  --green:#7dd3a0;  --green-surface:#1d3327;
+  --amber:#e8c476;  --amber-surface:#33290f;  --amber-line:#8a7430;
+  --red:#f28b82;    --red-surface:#2a1a1a;
+  --focus:#8ab4f8;
   --ease-out:cubic-bezier(0.23,1,0.32,1);
   font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  color:var(--ink);
-  background:var(--surface);
+  color:var(--text);
+  background:var(--bg);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+::selection{background:var(--accent);color:var(--on-accent)}
 
-/* ---------- header: quiet, no eyebrow, no badge ---------- */
-header{
-  background:var(--surface);
-  border-bottom:1px solid var(--line);
-  padding:44px max(24px,calc((100vw - 928px)/2)) 30px;
-}
-header h1{
-  font:700 clamp(1.9rem,3.5vw,2.5rem)/1.12 ui-sans-serif,system-ui,sans-serif;
-  letter-spacing:-.02em;margin:0 0 10px;color:var(--ink);
-  text-wrap:balance;
-}
+/* ---------- header ---------- */
+header{padding:44px max(24px,calc((100vw - 928px)/2)) 30px;border-bottom:1px solid var(--hairline)}
+header h1{font:700 clamp(1.9rem,3.5vw,2.5rem)/1.12 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 10px;color:var(--text);text-wrap:balance}
 header p{margin:0;color:var(--muted);max-width:64ch;font-size:1.05rem}
 
-/* ---------- main: one continuous document, rules between sections ---------- */
+/* ---------- document flow ---------- */
 main{max-width:880px;margin:0 auto 72px;padding:0 24px}
-.card{
-  background:transparent;border:0;border-radius:0;box-shadow:none;
-  padding:36px 0;border-top:1px solid var(--line);
-}
+.card{padding:36px 0;border-top:1px solid var(--hairline)}
 .card:first-of-type{border-top:0;padding-top:10px}
-h2{
-  font:700 1.3rem/1.25 ui-sans-serif,system-ui,sans-serif;
-  letter-spacing:-.01em;margin:0 0 6px;color:var(--ink);
-}
-h3{
-  font:700 .95rem/1.3 ui-sans-serif,system-ui,sans-serif;
-  margin:24px 0 8px;color:var(--ink);
-}
-label{display:block;font-size:.875rem;font-weight:600;margin:16px 0 6px;color:var(--ink-soft)}
+h2{font:700 1.3rem/1.25 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.01em;margin:0 0 6px;color:var(--text)}
+.sec-num{font:700 .82em/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);margin-right:.4em}
+h3{font:700 .95rem/1.3 ui-sans-serif,system-ui,sans-serif;margin:24px 0 8px;color:var(--text)}
+label{display:block;font-size:.875rem;font-weight:600;margin:16px 0 6px;color:var(--muted)}
+.card>p{margin:6px 0 0}
 
 /* ---------- fields ---------- */
-input,textarea,select{
-  width:100%;border:1px solid var(--line-strong);border-radius:6px;
-  padding:10px 12px;font:inherit;font-size:1rem;
-  background:var(--surface);color:var(--ink);
-}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:inherit;font-size:1rem;background:var(--sunken);color:var(--text)}
 input:hover,textarea:hover,select:hover{border-color:var(--line-hover)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 textarea{min-height:96px;resize:vertical}
-input[type=file]{padding:9px 12px;background:var(--surface)}
-input[type=file]::file-selector-button{
-  font:600 .85rem/1.2 ui-sans-serif,system-ui,sans-serif;
-  border:1px solid var(--line-strong);border-radius:5px;
-  padding:8px 12px;margin-right:12px;
-  background:var(--surface);color:var(--ink);cursor:pointer;
-}
-input[type=file]::file-selector-button:hover{background:var(--surface-sunken)}
+input[type=file]{padding:9px 12px}
+input[type=file]::file-selector-button{font:600 .85rem/1.2 ui-sans-serif,system-ui,sans-serif;border:1px solid var(--line);border-radius:5px;padding:8px 12px;margin-right:12px;background:var(--surface);color:var(--text);cursor:pointer}
+input[type=file]::file-selector-button:hover{background:var(--surf2)}
 .check{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0}
 .check input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--accent)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 
-/* ---------- buttons: color feedback only; press scale per emil-design-eng ---------- */
-button{
-  font:600 .9rem/1.2 ui-sans-serif,system-ui,sans-serif;
-  border:1px solid var(--accent);border-radius:6px;
-  padding:11px 16px;background:var(--accent);color:#fff;cursor:pointer;
-  margin:14px 8px 0 0;
-  transition:background .16s var(--ease-out),border-color .16s var(--ease-out),transform .16s var(--ease-out);
-}
+/* ---------- buttons ---------- */
+button{font:600 .9rem/1.2 ui-sans-serif,system-ui,sans-serif;border:1px solid var(--accent);border-radius:6px;padding:11px 16px;background:var(--accent);color:var(--on-accent);cursor:pointer;margin:14px 8px 0 0;transition:background .16s var(--ease-out),border-color .16s var(--ease-out),transform .16s var(--ease-out)}
 button:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 button:active{transform:scale(.97)}
-button.secondary{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
-button.secondary:hover{background:var(--surface-sunken);border-color:var(--line-hover)}
-button.danger{background:var(--surface);color:var(--danger);border-color:var(--danger)}
-button.danger:hover{background:var(--danger-soft)}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{
-  outline:3px solid var(--ink);outline-offset:2px;
-}
+button.secondary{background:var(--surface);color:var(--text);border-color:var(--line)}
+button.secondary:hover{background:var(--surf2);border-color:var(--line-hover)}
+button.danger{background:transparent;color:var(--red);border-color:var(--red)}
+button.danger:hover{background:var(--red-surface)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 a{color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent-hover)}
 
 /* ---------- helper text ---------- */
 small,.muted{color:var(--muted)}
 
-/* ---------- list rows (evidence, timeline, claims) ---------- */
-.item{
-  border-top:1px solid var(--line-item);padding:14px 0;
-  transition:opacity .15s var(--ease-out),transform .15s var(--ease-out);
-  @starting-style{opacity:0;transform:translateY(4px)}
-}
+/* ---------- list rows ---------- */
+.item{border-top:1px solid var(--hairline);padding:14px 0;transition:opacity .15s var(--ease-out),transform .15s var(--ease-out);@starting-style{opacity:0;transform:translateY(4px)}}
 .item:first-of-type{margin-top:12px}
-.item strong{color:var(--ink)}
-.item p{white-space:pre-wrap;margin:8px 0;color:var(--ink-soft)}
+.item strong{color:var(--text)}
+.item p{white-space:pre-wrap;margin:8px 0;color:var(--text)}
 .item small{display:block;margin-top:2px}
 .item button{font-size:.8rem;padding:8px 12px;margin-top:8px}
 
-/* citation chips — the spine: every claim, event, and source carries its ref */
-.tag{
-  display:inline-block;background:var(--accent-soft);vertical-align:middle;
-  border-radius:4px;padding:2px 8px;margin:0 2px;
-  font:700 .75rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;
-  color:var(--accent);
-}
-/* chip states: category=blue (default), status=gray/green, integrity=amber */
-.tag-pending{background:#eef0f2;color:var(--muted)}
-.tag-verified{background:var(--success-soft);color:#0a6b3f}
-.tag-warn{background:var(--warn-surface);color:var(--warn-text)}
+/* record chips: blue = category, gray = pending, green = verified, amber = integrity */
+.tag{display:inline-block;background:var(--surf2);vertical-align:middle;border-radius:4px;padding:2px 8px;margin:0 2px;font:700 .75rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent)}
+.tag-pending{background:var(--surf2);color:var(--muted)}
+.tag-verified{background:var(--green-surface);color:var(--green)}
+.tag-warn{background:var(--amber-surface);color:var(--amber)}
 
-/* ---------- notices: full-perimeter border, never a side tab ---------- */
-.warning{
-  background:var(--warn-surface);border:1px solid var(--warn-line);
-  border-radius:6px;padding:14px 16px;color:var(--warn-text);
-}
+/* ---------- notices ---------- */
+.warning{background:var(--amber-surface);border:1px solid var(--amber-line);border-radius:6px;padding:14px 16px;color:var(--amber)}
 .warning:empty{display:none}
 .warning p{margin:6px 0 9px}
-.warning strong{color:var(--warn-text)}
+.warning strong{color:var(--amber)}
+.warning a{color:var(--amber)}
 
-/* ---------- packet editor: the document surface ---------- */
+/* ---------- packet editor ---------- */
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .toolbar h2{flex:1 1 100%;margin:0}
 .toolbar button{margin-top:0;margin-right:0}
-.packet{
-  min-height:550px;margin-top:14px;padding:16px;
-  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
-  font-size:.9rem;line-height:1.65;
-  background:var(--surface-sunken);border:1px solid var(--line-strong);
-}
-#status{min-height:24px;color:var(--status);margin-top:12px;font-weight:600}
+.packet{min-height:550px;margin-top:14px;padding:16px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9rem;line-height:1.65;background:var(--sunken);border:1px solid var(--line);color:var(--text)}
+#status{min-height:24px;color:var(--green);margin-top:12px;font-weight:600}
 #gaps ul{padding-left:20px}
 #gaps li{margin-bottom:6px}
 #route{margin-top:14px}
 
-/* section numbers share the citation language: monospace, accent — record markers */
-.sec-num{
-  font:700 .82em/1 ui-monospace,SFMono-Regular,Consolas,monospace;
-  color:var(--ink);margin-right:.4em;
-}
-.card>p{margin:6px 0 0}
-
-/* ---------- responsive (adapt: content-driven, touch-aware) ---------- */
+/* ---------- responsive ---------- */
 @media(max-width:760px){
   header{padding:32px 20px 24px}
   main{padding:0 16px;margin-bottom:56px}

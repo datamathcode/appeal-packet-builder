@@ -1,6 +1,6 @@
 # Browser verification record
 
-This file records observations from a real-browser verification pass. It is evidence for the MVP release gate, not a promise. Passes 1–17 were executed on 2026-12-22 against `appeal-packet-builder.html` from a fresh clone of `main` at commit `84adb07`. Pass 18 (EML round trip) was executed the same day against identical application code on the verification branch. Pass 19 (visual system rebuild) was executed the same day against the `ui/civic-precision-redesign` branch; application behavior is unchanged from pass 18 except for presentation.
+This file records observations from a real-browser verification pass. It is evidence for the MVP release gate, not a promise. Passes 1–17 were executed on 2026-12-22 against `appeal-packet-builder.html` from a fresh clone of `main` at commit `84adb07`. Pass 18 (EML round trip) was executed the same day against identical application code on the verification branch. Pass 19 (visual system rebuild) was executed the same day against the `ui/civic-precision-redesign` branch; application behavior is unchanged from pass 18 except for presentation. Pass 20 (Night Record visual system) was executed the same day against the `ui/night-record` branch; application behavior is unchanged from pass 19 except for presentation.
 
 ## Method
 
@@ -33,6 +33,7 @@ This file records observations from a real-browser verification pass. It is evid
 | 17 | Reduced motion | Pass — emulated `prefers-reduced-motion: reduce` sets `scroll-behavior: auto` |
 | 18 | EML original round trip | Pass — a synthetic EML (reserved `.example`/`.invalid` domains, 562 bytes) attached through the two-step draft extraction; stored SHA-256 matched the fixture; the packet cited `[S1]`, the SHA-256, and the exact excerpt; export → import restored the attachment, verified flag, claim, and event; **Download original returned a byte-identical file** (562 bytes, SHA-256 match) |
 | 19 | Visual system rebuild | Pass — keyboard Tab shows the 3px solid ink `:focus-visible` ring on the first focused control; no horizontal overflow at 320/390 px; the toolbar heading sits on its own line with all five actions in one row at 1280 px; status chips align with adjacent buttons within 0.2 px; emulated `prefers-reduced-motion: reduce` computes button and list-item transitions to 0s; every chip and text pair audited ≥ 4.5:1 (DESIGN.md token table) |
+| 20 | Night Record visual system | Pass — on the `ui/night-record` branch: the canvas computes to `rgb(21, 24, 29)`; keyboard Tab shows a 3px solid `rgb(138, 180, 248)` `:focus-visible` ring on the first focused control; category, pending, and verified chips render in their audited colors (`rgb(107, 163, 255)`, `rgb(168, 176, 186)`, `rgb(125, 211, 160)` on their surfaces); the packet editor computes `rgb(26, 30, 36)` with `rgb(233, 236, 239)` text; the toolbar heading sits on its own line with all five actions in one row at 1280 px; no horizontal overflow at 320/390/768 px; emulated `prefers-reduced-motion: reduce` computes button and list-item transitions to 0s; every text pair audited ≥ 4.5:1 and control borders ≥ 3:1 (DESIGN.md token table) |
 
 ## Not covered by this pass
 
@@ -58,5 +59,6 @@ This file records observations from a real-browser verification pass. It is evid
 6. Walk pass 15 by reloading the page.
 7. Walk passes 16–17 with device emulation at 320/390/768 px and the reduced-motion media feature.
 8. Walk pass 19 on the redesign branch: Tab to the first field and read the computed outline; compare `scrollWidth` to `clientWidth` at 320 px; emulate reduced motion and read `transition-duration` on a button and a list item.
+9. Walk pass 20 on the Night Record branch: read the computed canvas color; Tab to the first field and read the computed outline; add a synthetic source and read the three chip colors; compare `scrollWidth` to `clientWidth` at 320/390/768 px; emulate reduced motion and read `transition-duration` on a button and a list item.
 
 Keyboard and protocol details: start at the first field and press Tab repeatedly; every visible control should receive focus before the sequence wraps. Focus rings appear only for keyboard-driven focus (`:focus-visible`).
