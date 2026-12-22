@@ -25,11 +25,11 @@ See the [feature roadmap](ROADMAP.md) for planned evidence preservation, appeal 
 
 Download `appeal-packet-builder.html` and open it in a modern browser. No installation, account, server, API key, or build step is required. Add case details, evidence, and events; then select **Generate from case**. Review and edit the packet before downloading it.
 
-To make a backup, select **Export case .json**. **Import case .json** replaces the current browser draft after confirmation. Keep that JSON private: it contains pasted evidence, account details, and any attached original files in Base64 form. Downloaded packets contain case details and evidence metadata but do not embed the original attachments. Browser storage is specific to the browser profile and can be lost when site data is cleared. Each attached file is limited to 750 KB and the draft has a 2.5-million-character storage budget; export a backup before adding more evidence.
+To make a backup, select **Export case .json**. **Import case .json** replaces the current browser draft after confirmation. Keep that JSON private: it contains pasted evidence, account details, and any attached original files in Base64 form. Downloaded packets contain case details and evidence metadata but do not embed the original attachments. Browser storage is specific to the browser profile and can be lost when site data is cleared. Original files are stored separately from case text: bytes live in the browser's IndexedDB storage and the case draft keeps text and file metadata; Export case .json re-embeds original files, so backups stay self-contained. Each attached file is limited to 750 KB and the serialized case draft has a 2.5-million-character storage budget; export a backup before adding more evidence.
 
 ## Architecture and development
 
-This repository has one standalone HTML file with embedded CSS and vanilla JavaScript. It uses `localStorage`, `Blob` downloads, and the browser clipboard API where available. No external scripts or network requests are part of the app. Evidence and events use stable internal IDs. Display citations such as `[S1]` are persistent and are never reused after source removal.
+This repository has one standalone HTML file with embedded CSS and vanilla JavaScript. It uses `localStorage`, `IndexedDB`, `Blob` downloads, and the browser clipboard API where available. No external scripts or network requests are part of the app. Evidence and events use stable internal IDs. Display citations such as `[S1]` are persistent and are never reused after source removal.
 
 | File | Purpose |
 | --- | --- |
