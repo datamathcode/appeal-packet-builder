@@ -1,6 +1,6 @@
 # Appeal Packet Builder
 
-**Stage: prototype (`v0.1.0` released); MVP (`P0`) in progress.** The repository is mid-rebuild: the application is now a React app built entirely from [affectUI](https://www.affectui.com) Free components (issue #23); the previous single-file version is kept in [`legacy/`](legacy/) for reference. The MVP is not complete — see [MVP_GATE.md](MVP_GATE.md).
+**Stage: prototype (`v0.1.0` released); MVP (`P0`) in progress.** The repository is mid-rebuild: the application is now a React app built entirely from [affectUI](https://www.affectui.com) Free components (issue #23); the previous single-file version was removed once the React app passed browser verification (its verification history is in [BROWSER_VERIFICATION.md](BROWSER_VERIFICATION.md)). The MVP is not complete — see [MVP_GATE.md](MVP_GATE.md).
 
 The MVP scope includes decision-specific route guidance for Claude, Gemini Apps, and ChatGPT/OpenAI. The route table is linked to official instructions. MVP route testing uses published instructions and synthetic notices; volunteer notices can improve coverage after release.
 
@@ -48,11 +48,10 @@ React 19 + Vite + TypeScript (strict). Every control is a literal [affectUI](htt
 | `src/components/ui/NOTICE.md` | Upstream MIT notice for the vendored affectUI components (© 2026 Florian Höller (adfects)) |
 | `src/lib/` | Pure domain logic: storage flow, validation, guides, packet |
 | `src/contrast.test.ts` | Palette contrast gate + token coverage |
-| `legacy/` | The previous single-file app and its node suites (reference) |
 | `CHANGELOG.md` | Release history |
 | `ROADMAP.md` | MVP boundary and later stages |
 | `MVP_GATE.md` | Release criteria and current verification status |
-| `BROWSER_VERIFICATION.md` | Real-browser verification record (passes 1–22 = legacy app) |
+| `BROWSER_VERIFICATION.md` | Real-browser verification record (passes 1–22 = legacy app; passes 23–24 = React stack) |
 | `CONTRIBUTING.md` | Contribution and safe notice-submission guide |
 | `UI_RESEARCH.md` | UI library review and visual direction |
 | `DESIGN.md` | Design ledger: direction, component map, tokens, decisions |
@@ -66,7 +65,7 @@ npm run build   # tsc -b && vite build
 npm test        # 98 Vitest tests, including the contrast gate
 ```
 
-CI runs the same three steps on pull requests and pushes to `main`. The legacy node suites in `legacy/tests/` are kept for reference and are no longer part of CI. `BROWSER_VERIFICATION.md` records the Chromium and Cua Space passes 1–22 against the legacy single-file app: keyboard reachability, attachment round trips, tamper and quota rejection, persistence, emulated mobile layout, and reduced motion, plus what remains untested (NVDA/VoiceOver speech output, physical devices, Safari; Firefox is partially covered and cannot render true 390/320 px viewports because of its ~500 px minimum window width). Browser verification of the React rebuild is pass 23, pending. Manually exercise add, edit, delete, import, export, packet generation, keyboard navigation, and mobile layout before a release. The contrast gate is not a screen-reader test.
+CI runs the same three steps on pull requests and pushes to `main`. The legacy single-file app and its node suites were removed after the React rebuild passed browser verification (issue #23). `BROWSER_VERIFICATION.md` records the Chromium and Cua Space passes 1–22 against the legacy single-file app: keyboard reachability, attachment round trips, tamper and quota rejection, persistence, emulated mobile layout, and reduced motion, plus what remains untested (NVDA/VoiceOver speech output, physical devices, Safari; Firefox is partially covered and cannot render true 390/320 px viewports because of its ~500 px minimum window width). Browser verification of the React rebuild is recorded in passes 23–24 (pass 23: Cua Space, Chromium 156 — 69 checks plus 16 computed contrast pairs; pass 24: forced-colors, which found and led to the fix for invisible text-input focus rings, issue #27). Manually exercise add, edit, delete, import, export, packet generation, keyboard navigation, and mobile layout before a release. The contrast gate is not a screen-reader test.
 
 ## Contributing
 

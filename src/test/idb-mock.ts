@@ -1,5 +1,6 @@
 // Minimal in-memory IndexedDB mock for the Vitest suites — a faithful
-// TypeScript port of legacy/tests/idb-mock.cjs. Same semantics: events are
+// TypeScript port of the former legacy suite's idb-mock.cjs (the legacy app and
+// its node suites were removed under the issue #23 acceptance). Same semantics: events are
 // dispatched on the real event loop (setTimeout) so promise-based app code
 // resolves like it would in a browser. The nested defer makes every op
 // scheduled during a transaction's lifetime run before tx.oncomplete fires.
