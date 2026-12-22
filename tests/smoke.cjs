@@ -1,3 +1,6 @@
+// Pin the process timezone so the fixed-clock guideAge cases below are
+// reproducible on any runner (Blancbot review, PR #19).
+process.env.TZ = 'America/New_York';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -96,4 +99,39 @@ element('sourceTitle').value = 'New notice';
 element('sourceText').value = 'New text';
 element('addSource').onclick();
 assert.equal(JSON.parse(storage.get('appeal-packet-builder-v1')).sources[1].ref, 'S2');
+
+// Fixed-clock guideAge cases (Blancbot review, PR #19): today at a local
+// midnight boundary, day 2, day 180 (no warning), and day 181 (warning).
+assert.equal(new Date(2026, 11, 21).getTimezoneOffset(), 300, 'process timezone must be pinned to America/New_York');
+function runWithFixedNow(fixedMs) {
+  const els = new Map();
+  const el = id => {
+    if (!els.has(id)) els.set(id, { value: '', innerHTML: '', textContent: '', hidden: true, listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; } });
+    return els.get(id);
+  };
+  const store = new Map();
+  class FixedDate extends Date {
+    constructor(...args) { if (args.length === 0) super(fixedMs); else super(...args); }
+    static now() { return fixedMs; }
+  }
+  vm.runInNewContext(script, {
+    document: { getElementById: el, addEventListener() {} },
+    localStorage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: k => store.delete(k) },
+    crypto: require('node:crypto').webcrypto,
+    setTimeout() {}, confirm() { return true; }, Date: FixedDate,
+  });
+  el('guideService').value = 'claude';
+  el('guideService').onchange();
+  return el('route').innerHTML;
+}
+let routeHtml = runWithFixedNow(Date.parse('2026-12-21T04:30:00Z')); // 2026-12-20 23:30 in New York
+assert.match(routeHtml, /checked today/, 'a guide checked today must say so even late in the local day');
+assert.doesNotMatch(routeHtml, /Aging guidance/);
+routeHtml = runWithFixedNow(Date.parse('2026-12-22T17:00:00Z')); // 2026-12-22 12:00 in New York
+assert.match(routeHtml, /checked 2 days ago/);
+assert.doesNotMatch(routeHtml, /Aging guidance/);
+routeHtml = runWithFixedNow(Date.parse('2027-06-18T16:00:00Z')); // day 180 after 2026-12-20
+assert.doesNotMatch(routeHtml, /Aging guidance/, 'day 180 must not warn (the threshold is older than 180 days)');
+routeHtml = runWithFixedNow(Date.parse('2027-06-19T16:00:00Z')); // day 181
+assert.match(routeHtml, /Aging guidance/, 'day 181 must show the aging warning');
 console.log('Citation and claim smoke test passed');
