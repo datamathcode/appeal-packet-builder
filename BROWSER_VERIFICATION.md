@@ -61,7 +61,7 @@ This file records observations from a real-browser verification pass. It is evid
 
 ## Reproducing this pass
 
-1. Download `appeal-packet-builder.html` from `main` and open it in Chromium from local disk.
+1. Reproduce the legacy passes (steps 1–11): download `appeal-packet-builder.html` from `main` at `9ddf285` — the last commit before `legacy/` was removed in PR #29 — or from the per-pass commit recorded in the scope paragraph above, and open it in Chromium from local disk. Steps 12–13 reproduce the React passes against the current build.
 2. Create four synthetic originals (any small PNG, a minimal PDF, a short `.txt` notice, and a short `.eml` built with reserved `.example`/`.invalid` domains) and walk passes 4–6 through the Add evidence form.
 3. Walk pass 18 with the EML: attach it with an empty excerpt field to trigger the two-step draft extraction, commit it, add a claim quoting its body, generate, export, mutate the draft, re-import, and use Download original to compare the bytes against the fixture.
 4. Walk passes 7–10 by adding a claim with a real and then a fake quote, generating a packet, exporting the case JSON, mutating the draft, and re-importing.

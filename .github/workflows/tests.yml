@@ -26,5 +26,6 @@ jobs:
         run: npm run build
       - name: Test suite (Vitest, includes the contrast gate)
         run: npm test
-      # The legacy single-file app and its node:assert suites live in legacy/
-      # and are kept for reference; they are no longer part of CI (issue #23).
+      # The legacy single-file app and its node:assert suites were removed
+      # after the React rebuild passed browser verification (issue #23
+      # acceptance).
