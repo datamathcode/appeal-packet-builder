@@ -5,7 +5,7 @@ This file records observations from a real-browser verification pass. It is evid
 ## Method
 
 - Browser: Chromium (Linux x86_64), driven over the Chrome DevTools Protocol by an automation harness. The app was opened from a `file://` URL, as a user would open the downloaded file.
-- All case data is synthetic: a 1x1 PNG, a minimal synthetic PDF, and a synthetic plain-text notice created for this pass. No real platform notices, accounts, or personal data were used. The synthetic draft was cleared from browser storage after the pass.
+- All case data is synthetic: a 1x1 PNG, a minimal synthetic PDF, a synthetic plain-text notice, and a synthetic EML built with reserved `.example`/`.invalid` domains, created for these passes. No real platform notices, accounts, or personal data were used. The synthetic drafts were cleared from browser storage after the passes.
 - `window.confirm` was overridden to auto-accept during import and regenerate passes after the native dialog behavior was observed once directly (see Finding 2). Import-with-cancel was also observed.
 - Viewports were emulated (320, 390, 768 px CSS width); no physical mobile device was used.
 - Environment checks: `window.isSecureContext` true (required for `crypto.subtle` attachment hashing), `localStorage` available, no external network requests observed or referenced by the standalone file.
