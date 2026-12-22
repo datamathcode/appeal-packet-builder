@@ -9,7 +9,7 @@
 ### Added
 
 - A CI workflow that runs the three Node test suites on pull requests and pushes to `main`.
-- `BROWSER_VERIFICATION.md`: a real-browser (Chromium) verification record covering keyboard reachability, attachment intake, export/import round trips, tamper and quota rejection, persistence, emulated mobile layout, and reduced motion, with findings and reproduction steps.
+- `BROWSER_VERIFICATION.md`: a real-browser (Chromium) verification record covering keyboard reachability, attachment intake, export/import round trips, tamper and quota rejection, persistence, emulated mobile layout, and reduced motion, with findings and reproduction steps. Pass 18 adds the EML original round trip, including a byte-identical Download original.
 - Persistent evidence citation identifiers, claim-to-source entries, and warnings for missing sources or mismatched quotations.
 - A smoke test for citation behavior after source removal.
 - Initial Claude, Gemini Apps, and ChatGPT/OpenAI decision-route guidance with official references and notice-specific override.

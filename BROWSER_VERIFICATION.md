@@ -1,6 +1,6 @@
 # Browser verification record
 
-This file records observations from a real-browser verification pass. It is evidence for the MVP release gate, not a promise. Every pass below was executed on 2026-12-22 against `appeal-packet-builder.html` from a fresh clone of `main` at commit `84adb07`.
+This file records observations from a real-browser verification pass. It is evidence for the MVP release gate, not a promise. Passes 1–17 were executed on 2026-12-22 against `appeal-packet-builder.html` from a fresh clone of `main` at commit `84adb07`. Pass 18 (EML round trip) was executed the same day against identical application code on the verification branch.
 
 ## Method
 
@@ -31,13 +31,13 @@ This file records observations from a real-browser verification pass. It is evid
 | 15 | Persistence across reload | Pass — after reload the draft, sources, attachments, and packet were restored and rendered |
 | 16 | Mobile layout (emulated 320/390/768 px) | Pass — no horizontal overflow at any width (`scrollWidth` equals `innerWidth`); content stacks vertically with readable labels; screenshot review found no overlap. Placeholder text truncates inside narrow inputs, which is standard browser behavior, not a layout defect |
 | 17 | Reduced motion | Pass — emulated `prefers-reduced-motion: reduce` sets `scroll-behavior: auto` |
+| 18 | EML original round trip | Pass — a synthetic EML (reserved `.example`/`.invalid` domains, 562 bytes) attached through the two-step draft extraction; stored SHA-256 matched the fixture; the packet cited `[S1]`, the SHA-256, and the exact excerpt; export → import restored the attachment, verified flag, claim, and event; **Download original returned a byte-identical file** (562 bytes, SHA-256 match) |
 
 ## Not covered by this pass
 
 - Screen-reader testing (for example NVDA or VoiceOver). The static audit and keyboard pass do not substitute for it.
 - Physical mobile devices and real touch interaction; only emulated viewports were used.
 - Firefox and Safari. All observations are Chromium-only.
-- EML original round trip in a browser; `tests/attachments.cjs` covers EML backup recovery at the logic level only.
 - Account-gated provider forms and real platform notices; route guidance was validated against published instructions and synthetic selections only.
 - Multi-profile or cleared-site-data scenarios beyond the single reload in pass 15.
 
@@ -50,10 +50,11 @@ This file records observations from a real-browser verification pass. It is evid
 ## Reproducing this pass
 
 1. Download `appeal-packet-builder.html` from `main` and open it in Chromium from local disk.
-2. Create three synthetic originals (any small PNG, a minimal PDF, and a short `.txt` notice) and walk passes 4–6 through the Add evidence form.
-3. Walk passes 7–10 by adding a claim with a real and then a fake quote, generating a packet, exporting the case JSON, mutating the draft, and re-importing.
-4. Walk passes 11–14 by tampering with one Base64 character in an exported original, importing malformed JSON, cancelling an import, and pasting an excerpt over 2.5M characters.
-5. Walk pass 15 by reloading the page.
-6. Walk passes 16–17 with device emulation at 320/390/768 px and the reduced-motion media feature.
+2. Create four synthetic originals (any small PNG, a minimal PDF, a short `.txt` notice, and a short `.eml` built with reserved `.example`/`.invalid` domains) and walk passes 4–6 through the Add evidence form.
+3. Walk pass 18 with the EML: attach it with an empty excerpt field to trigger the two-step draft extraction, commit it, add a claim quoting its body, generate, export, mutate the draft, re-import, and use Download original to compare the bytes against the fixture.
+4. Walk passes 7–10 by adding a claim with a real and then a fake quote, generating a packet, exporting the case JSON, mutating the draft, and re-importing.
+5. Walk passes 11–14 by tampering with one Base64 character in an exported original, importing malformed JSON, cancelling an import, and pasting an excerpt over 2.5M characters.
+6. Walk pass 15 by reloading the page.
+7. Walk passes 16–17 with device emulation at 320/390/768 px and the reduced-motion media feature.
 
 Keyboard and protocol details: start at the first field and press Tab repeatedly; every visible control should receive focus before the sequence wraps. Focus rings appear only for keyboard-driven focus (`:focus-visible`).
