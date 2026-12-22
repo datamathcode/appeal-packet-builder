@@ -310,6 +310,63 @@ describe('quota, rollback, and honest partial failures', () => {
     expect(JSON.parse(storage.saved!).sources).toHaveLength(0);
   });
 
+  it('keeps the stored original when the revised draft cannot be saved (PR #24 review)', async () => {
+    const h = harness();
+    const added = await addSource(h.deps, emptyCase(), {
+      title: 'T', date: '', type: 'Platform notice', text: 'x', location: '', verified: false,
+      file: textFile('a.txt', 'x'),
+    });
+    const id = added.data.sources[0].id;
+    expect(h.mock.raw(DB, STORE).has(id)).toBe(true);
+    h.storage.failSave = true; // every save from here throws, like a full quota
+    const res = await deleteSource(h.deps, added.data, id);
+    expect(res.ok).toBe(false);
+    expect(res.message).toBe(STORAGE_FULL);
+    expect(res.data).toEqual(added.data);
+    expect(
+      h.mock.raw(DB, STORE).has(id),
+      'the original must survive a failed save — the saved draft still references it',
+    ).toBe(true);
+    h.storage.failSave = false;
+    const ok = await deleteSource(h.deps, added.data, id);
+    expect(ok.ok).toBe(true);
+    expect(h.mock.raw(DB, STORE).has(id)).toBe(false);
+  });
+
+  it('preserves guideDecision and packetStale across an export/import round trip (PR #24 review)', async () => {
+    const h = harness();
+    const data: CaseData = {
+      ...emptyCase(),
+      guideService: 'claude',
+      guideDecision: 'warning',
+      packet: 'Generated draft text',
+      packetStale: true,
+    };
+    const exported = await exportCase(h.deps, data);
+    expect(exported.ok).toBe(true);
+    const storage2 = new MemStorage();
+    const deps2 = createDeps({ localStorage: storage2, indexedDB: h.mock.indexedDB });
+    const imported = await importCase(deps2, emptyCase(), exported.json!);
+    expect(imported.ok).toBe(true);
+    const saved2 = JSON.parse(storage2.saved!);
+    expect(saved2.guideService).toBe('claude');
+    expect(saved2.guideDecision, 'the chosen route must survive the round trip').toBe('warning');
+    expect(saved2.packet).toBe('Generated draft text');
+    expect(saved2.packetStale, 'a stale packet must stay stale').toBe(true);
+  });
+
+  it('drops a guideDecision that does not belong to the imported service', async () => {
+    const h = harness();
+    const json = JSON.stringify({
+      ...emptyCase(),
+      guideService: 'claude',
+      guideDecision: 'disabled', // a Gemini-only decision key
+    });
+    const res = await importCase(h.deps, emptyCase(), json);
+    expect(res.ok).toBe(true);
+    expect(JSON.parse(h.storage.saved!).guideDecision).toBe('');
+  });
+
   it('clear with a broken IndexedDB removes the draft and reports the partial failure', async () => {
     const storage = new MemStorage();
     const deps = createDeps({ localStorage: storage, indexedDB: brokenIdb() });

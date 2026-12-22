@@ -45,6 +45,7 @@ React 19 + Vite + TypeScript (strict). Every control is a literal [affectUI](htt
 | `src/App.tsx` | State hub: case data, notice stack, the action surface |
 | `src/sections/` | The seven sections, wired to affectUI components |
 | `src/components/ui/` | Installed affectUI components (do not edit) |
+| `src/components/ui/NOTICE.md` | Upstream affectUI MIT notice for the vendored components |
 | `src/lib/` | Pure domain logic: storage flow, validation, guides, packet |
 | `src/contrast.test.ts` | Palette contrast gate + token coverage |
 | `legacy/` | The previous single-file app and its node suites (reference) |
@@ -62,7 +63,7 @@ Run the suite and the type-checked build:
 ```bash
 npm ci
 npm run build   # tsc -b && vite build
-npm test        # 95 Vitest tests, including the contrast gate
+npm test        # 98 Vitest tests, including the contrast gate
 ```
 
 CI runs the same three steps on pull requests and pushes to `main`. The legacy node suites in `legacy/tests/` are kept for reference and are no longer part of CI. `BROWSER_VERIFICATION.md` records the Chromium and Cua Space passes 1–22 against the legacy single-file app: keyboard reachability, attachment round trips, tamper and quota rejection, persistence, emulated mobile layout, and reduced motion, plus what remains untested (NVDA/VoiceOver speech output, physical devices, Safari; Firefox is partially covered and cannot render true 390/320 px viewports because of its ~500 px minimum window width). Browser verification of the React rebuild is pass 23, pending. Manually exercise add, edit, delete, import, export, packet generation, keyboard navigation, and mobile layout before a release. The contrast gate is not a screen-reader test.

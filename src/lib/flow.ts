@@ -20,6 +20,7 @@ import {
   date,
   validFile,
 } from './validate';
+import { routeOptionsFor } from './guides';
 
 export interface Deps {
   localStorage: StorageLike;
@@ -205,11 +206,16 @@ export async function deleteSource(
   const layer = createIdbLayer(deps.indexedDB);
   const gone = data.sources.find(s => s.id === sourceId);
   if (!gone) return { ok: false, message: '', data };
-  const idbOk = await layer.withIdb(db => layer.del(db, sourceId));
-  const partial = !!gone.file && idbOk !== true;
+  // Save the revised draft FIRST (PR #24 review): if localStorage refuses the
+  // save, the stored original must survive — the saved draft still references
+  // the source, so deleting the bytes first would orphan that reference. The
+  // bytes are deleted only once the draft no longer points at them; a failed
+  // delete then leaves an orphan record, reported as the partial failure.
   const next: CaseData = { ...data, sources: data.sources.filter(s => s.id !== sourceId) };
   next.packetStale = !!next.packet;
   if (!saveCase(next, deps.localStorage)) return { ok: false, message: STORAGE_FULL, data };
+  const idbOk = await layer.withIdb(db => layer.del(db, sourceId));
+  const partial = !!gone.file && idbOk !== true;
   return {
     ok: true,
     message: partial
@@ -352,6 +358,9 @@ export async function exportCase(
 
 /** Sanitize an imported JSON object into a CaseData; validFile() may throw. */
 function sanitizeCase(x: Record<string, any>): CaseData {
+  const guideService = ['claude', 'gemini', 'openai'].includes(x.guideService) ? x.guideService : '';
+  const routeKeys = Object.keys(routeOptionsFor(guideService));
+  const rawDecision = typeof x.guideDecision === 'string' ? x.guideDecision : '';
   const incoming: CaseData = {
     platform: clean(x.platform),
     account: clean(x.account),
@@ -383,14 +392,20 @@ function sanitizeCase(x: Record<string, any>): CaseData {
       sourceId: String(c.sourceId || ''),
     })),
     nextRef: Math.max(1, Math.floor(Number(x.nextRef) || 1)),
-    guideService: ['claude', 'gemini', 'openai'].includes(x.guideService) ? x.guideService : '',
-    guideDecision: '',
+    guideService,
+    // Keep the selected route when it is a valid decision for the imported
+    // service (PR #24 review); a mismatch falls back to '' and the route
+    // display resolves its first option, exactly as an unset choice does.
+    guideDecision: routeKeys.includes(rawDecision) ? rawDecision : '',
     noticeRoute: clean(x.noticeRoute),
     noticeDate: date(x.noticeDate),
     region: clean(x.region),
     accountType: clean(x.accountType),
     priorAppeals: clean(x.priorAppeals),
     packet: clean(x.packet),
+    // A stale packet must stay stale across an export/import round trip
+    // (PR #24 review); otherwise the field is derived from packet edits.
+    packetStale: x.packetStale === true,
   };
   return incoming;
 }
