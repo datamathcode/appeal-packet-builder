@@ -79,6 +79,17 @@ vm.runInNewContext(script, context);
     const current = JSON.parse(saved);
     assert.equal(Buffer.from(current.sources.at(-1).file.base64, 'base64').toString(), content);
   }
+
+  // A PDF or image attached without an excerpt must point to the manual workflow, not save.
+  const beforeManual = saved;
+  el('sourceTitle').value = 'PDF notice, no excerpt';
+  el('sourceText').value = '';
+  el('sourceFile').files = [{ name: 'manual.pdf', size: 18, arrayBuffer: async () => new TextEncoder().encode('%PDF-1.4 synthetic').buffer }];
+  await el('addSource').onclick();
+  assert.match(el('status').textContent, /not extracted offline/, 'a PDF without an excerpt must name the manual workflow');
+  assert.equal(saved, beforeManual, 'the manual-workflow hint must not save a source');
+  el('sourceFile').files = [];
+
   const allOriginals = saved;
   el('importFile').files = [{ text: async () => allOriginals }];
   await el('importFile').onchange({ target: el('importFile') });

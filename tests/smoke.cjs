@@ -40,6 +40,9 @@ for (const [service, decision, expected] of [
   element('guideDecision').onchange();
   assert.match(element('route').innerHTML, new RegExp(expected));
 }
+element('guideService').value = 'claude';
+element('guideService').onchange();
+assert.match(element('route').innerHTML, /Official provider guidance \(checked \d{4}-\d{2}-\d{2}\)/, 'the route must show its data-driven checked date');
 element('noticeRoute').value = 'Notice says use account inbox';
 element('noticeRoute').listeners.input();
 element('accountType').value = 'API organization';
