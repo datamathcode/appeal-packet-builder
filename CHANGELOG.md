@@ -2,6 +2,10 @@
 
 ## Unreleased — P0 MVP work
 
+### Changed
+
+- Import failures now state the specific reason — invalid case JSON, invalid case structure, attachment checksum mismatch, or invalid attachment — while keeping the "No changes made" guarantee. Previously every failure showed the same generic message (issue #5).
+
 ### Added
 
 - A CI workflow that runs the three Node test suites on pull requests and pushes to `main`.

@@ -37,11 +37,33 @@ vm.runInNewContext(script, context);
   assert.equal(JSON.parse(saved).sources[0].file.sha256, original.sources[0].file.sha256);
   const imported = saved;
 
+  // Tamper with one Base64 character: same decoded length, different bytes, so
+  // the import must fail on the SHA-256 check rather than the size check.
   const tampered = JSON.parse(backup);
-  tampered.sources[0].file.base64 = btoa('another file with same length!!');
+  const good = tampered.sources[0].file.base64;
+  tampered.sources[0].file.base64 = (good[0] === 'A' ? 'B' : 'A') + good.slice(1);
   el('importFile').files = [{ text: async () => JSON.stringify(tampered) }];
   await el('importFile').onchange({ target: el('importFile') });
   assert.equal(saved, imported, 'bad checksum must leave the saved case unchanged');
+  assert.match(el('status').textContent, /Attachment checksum mismatch\. No changes made\./, 'a tampered import must name the checksum reason');
+
+  // A replacement with a different decoded length must fail the size check.
+  const resized = JSON.parse(backup);
+  resized.sources[0].file.base64 = btoa('shorter!!');
+  el('importFile').files = [{ text: async () => JSON.stringify(resized) }];
+  await el('importFile').onchange({ target: el('importFile') });
+  assert.equal(saved, imported, 'size-tampered import must leave the saved case unchanged');
+  assert.match(el('status').textContent, /Invalid attachment size\. No changes made\./, 'a resized original must name the size reason');
+
+  el('importFile').files = [{ text: async () => 'not json' }];
+  await el('importFile').onchange({ target: el('importFile') });
+  assert.equal(saved, imported, 'invalid JSON must leave the saved case unchanged');
+  assert.match(el('status').textContent, /Invalid case JSON\. No changes made\./, 'invalid JSON must name the parse failure');
+
+  el('importFile').files = [{ text: async () => '{"sources":{},"events":[]}' }];
+  await el('importFile').onchange({ target: el('importFile') });
+  assert.equal(saved, imported, 'invalid structure must leave the saved case unchanged');
+  assert.match(el('status').textContent, /Case structure is not valid\. No changes made\./, 'invalid structure must name its reason');
 
   el('sourceTitle').value = 'Oversize';
   el('sourceFile').files = [{ name: 'huge.pdf', size: 750001 }];
