@@ -51,3 +51,27 @@ describe('App', () => {
     expect(screen.getByText('No claims yet')).toBeInTheDocument();
   });
 });
+
+describe('notification live region (issue #25)', () => {
+  it('renders a hidden polite status region that mirrors the latest notice', async () => {
+    await act(async () => {
+      render(<App />);
+    });
+
+    const region = document.querySelector('[role="status"][aria-live="polite"]');
+    expect(region).not.toBeNull();
+    expect(region).toHaveClass('sr-only');
+    expect(region!.textContent).toBe('');
+
+    // Validation failure: Add evidence with an empty title -> the persistent
+    // Attention notice "Add a source title." under the title "Evidence".
+    await act(async () => {
+      screen.getByRole('button', { name: 'Add evidence' }).click();
+    });
+
+    // The region mirrors the notice verbatim: "<title>. <message>".
+    expect(region!.textContent).toBe('Evidence. Add a source title.');
+    // The visible stack shows the same message — the region mirrors, not replaces.
+    expect(screen.getByText('Add a source title.')).toBeInTheDocument();
+  });
+});
