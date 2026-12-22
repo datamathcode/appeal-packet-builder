@@ -36,7 +36,7 @@ All text pairs verified ≥ 4.5:1 (WCAG AA); control borders ≥ 3:1. Audited 20
 | Token | Value | Use | Contrast |
 | --- | --- | --- | --- |
 | `--ink` | `#1b1f23` | Primary text | 16.6:1 on white |
-| `--ink-soft` | `#3d454d` | Body content | 10.9:1 |
+| `--ink-soft` | `#3d454d` | Body content | 9.7:1 |
 | `--muted` | `#4a5560` | Helper text | 7.6:1 |
 | `--accent` | `#005ea2` | Links, citation chips, primary actions | 6.7:1 (white on it) |
 | `--accent-hover` | `#1a4480` | Hover state | 9.6:1 |

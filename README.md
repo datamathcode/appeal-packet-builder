@@ -40,6 +40,7 @@ This repository has one standalone HTML file with embedded CSS and vanilla JavaS
 | `BROWSER_VERIFICATION.md` | Real-browser verification record and reproduction steps |
 | `CONTRIBUTING.md` | Contribution and safe notice-submission guide |
 | `UI_RESEARCH.md` | Free UI library review and visual direction |
+| `DESIGN.md` | Current visual system: direction, reference lock, tokens, decisions, rejections |
 | `tests/smoke.cjs` | Citation and claim integrity smoke test |
 | `tests/attachments.cjs` | Original-file backup and checksum smoke test |
 | `tests/static-audit.cjs` | Form-label, offline asset, and reduced-motion checks |
