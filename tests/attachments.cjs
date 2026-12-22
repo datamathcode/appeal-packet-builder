@@ -9,7 +9,7 @@ const script = html.split('<script>')[1].split('</script>')[0];
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const tick = () => new Promise(r => setTimeout(r, 10));
 
-function boot(seeded) {
+function boot(seeded, idbOverride) {
   const elements = new Map();
   const el = id => {
     if (!elements.has(id)) elements.set(id, { value: '', files: [], innerHTML: '', textContent: '', hidden: true, listeners: {}, addEventListener(type, fn) { this.listeners[type] = fn; } });
@@ -29,7 +29,7 @@ function boot(seeded) {
       removeItem() { state.saved = null; },
     },
     crypto: crypto.webcrypto, btoa, atob, TextDecoder, setTimeout() {}, confirm() { return true; },
-    indexedDB: state.idb.indexedDB,
+    indexedDB: idbOverride || state.idb.indexedDB,
     URL: { createObjectURL(b) { state.blobs.push(b); return 'blob:mock'; }, revokeObjectURL() {} },
     Blob: class { constructor(parts, opts) { this.parts = parts; this.type = opts && opts.type; } },
   };
@@ -191,6 +191,63 @@ function boot(seeded) {
   await s.clickFn({ target: { closest: () => ({ dataset: { sourceDelete: delTarget.id } }) } });
   await tick();
   assert.equal(s.store().has(delTarget.id), false, 'deleting a source must delete its stored original');
+
+  // --- import overwrite: a failed import save must restore overwritten originals ---
+  const s3 = boot();
+  const ovBytes = new TextEncoder().encode('Appeal notice: account disabled.');
+  s3.el('sourceTitle').value = 'Notice email';
+  s3.el('sourceFile').files = [{ name: 'notice.eml', size: ovBytes.length, arrayBuffer: async () => ovBytes.buffer }];
+  await s3.el('addSource').onclick();
+  s3.el('sourceText').value = 'Appeal notice: account disabled.';
+  await s3.el('addSource').onclick();
+  const ovCase = JSON.parse(s3.saved);
+  const ovId = ovCase.sources[0].id;
+  const ovRec = s3.store().get(ovId);
+  assert.ok(ovRec, 'setup: the original must be stored');
+  const ovBefore = s3.saved;
+  const replacement = new TextEncoder().encode('Replacement original bytes');
+  const ovJson = JSON.parse(s3.saved);
+  ovJson.sources[0].file = { name: 'new.eml', type: 'eml', size: replacement.length, sha256: sha('Replacement original bytes'), base64: btoa('Replacement original bytes') };
+  s3.failSave = true;
+  s3.el('importFile').files = [{ text: async () => JSON.stringify(ovJson) }];
+  await s3.el('importFile').onchange({ target: s3.el('importFile') });
+  s3.failSave = false;
+  assert.equal(s3.saved, ovBefore, 'a failed import save must leave the case unchanged');
+  const restored = s3.store().get(ovId);
+  assert.equal(restored.base64, ovRec.base64, 'a failed import save must restore the overwritten original');
+  assert.equal(restored.sha256, ovRec.sha256, 'the restored record must keep its original checksum');
+  // The same import succeeds when storage allows: new bytes replace the old record.
+  s3.el('importFile').files = [{ text: async () => JSON.stringify(ovJson) }];
+  await s3.el('importFile').onchange({ target: s3.el('importFile') });
+  assert.equal(JSON.parse(s3.saved).sources[0].file.sha256, sha('Replacement original bytes'));
+  assert.equal(Buffer.from(s3.store().get(ovId).base64, 'base64').toString(), 'Replacement original bytes');
+
+  // --- clear with a broken IndexedDB reports a partial failure, not success ---
+  const blockedSeed = JSON.stringify({ platform: 'X', sources: [{ id: 'c1', ref: 'S1', title: 'T', date: '', type: 'Platform notice', text: 'x', location: '', verified: false, file: { name: 'a.txt', type: 'txt', size: 1, sha256: sha('x') } }], events: [], claims: [] });
+  const s4 = boot(blockedSeed, { open() { throw Error('blocked'); } });
+  await s4.el('clear').onclick();
+  assert.equal(s4.saved, null, 'clear must still remove the localStorage draft');
+  assert.match(s4.el('status').textContent, /could not be removed/, 'a failed IDB clear must not claim the originals were removed');
+
+  // --- clear with working storage empties both stores and says so ---
+  const s5 = boot();
+  const cBytes = new TextEncoder().encode('clear test');
+  s5.el('sourceTitle').value = 'Clear me';
+  s5.el('sourceText').value = 'x';
+  s5.el('sourceFile').files = [{ name: 'c.txt', size: cBytes.length, arrayBuffer: async () => cBytes.buffer }];
+  await s5.el('addSource').onclick();
+  assert.equal(s5.store().size, 1, 'setup: one stored original');
+  await s5.el('clear').onclick();
+  assert.equal(s5.saved, null);
+  assert.match(s5.el('status').textContent, /^Browser draft cleared\./, 'a successful clear must claim success');
+  assert.equal(s5.store().size, 0, 'clear must empty the IndexedDB store');
+
+  // --- source delete with a broken IndexedDB reports a partial failure ---
+  const s6 = boot(blockedSeed, { open() { throw Error('blocked'); } });
+  await s6.clickFn({ target: { closest: () => ({ dataset: { sourceDelete: 'c1' } }) } });
+  await tick();
+  assert.match(s6.el('status').textContent, /could not be deleted/, 'a failed IDB delete must not pass silently');
+  assert.equal(JSON.parse(s6.saved).sources.length, 0, 'the source is still removed from the draft');
 
   // --- migration: a legacy draft with embedded bytes upgrades, idempotently ---
   const legacySha = sha('old.eml text');
