@@ -16,3 +16,12 @@ class IntersectionObserverStub {
   thresholds: number[] = []
 }
 vi.stubGlobal('IntersectionObserver', IntersectionObserverStub)
+
+// jsdom also lacks ResizeObserver; notification-stack measures its notices
+// with one. No-op stub: heights simply never report in tests.
+class ResizeObserverStub {
+  observe(): void {}
+  unobserve(): void {}
+  disconnect(): void {}
+}
+vi.stubGlobal('ResizeObserver', ResizeObserverStub)
