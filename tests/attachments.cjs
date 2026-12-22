@@ -249,6 +249,32 @@ function boot(seeded, idbOverride) {
   assert.match(s6.el('status').textContent, /could not be deleted/, 'a failed IDB delete must not pass silently');
   assert.equal(JSON.parse(s6.saved).sources.length, 0, 'the source is still removed from the draft');
 
+  // --- duplicate source ids in one import: rollback restores the true original ---
+  const s7 = boot();
+  const dBytes = new TextEncoder().encode('Appeal notice: account disabled.');
+  s7.el('sourceTitle').value = 'Notice email';
+  s7.el('sourceFile').files = [{ name: 'notice.eml', size: dBytes.length, arrayBuffer: async () => dBytes.buffer }];
+  await s7.el('addSource').onclick();
+  s7.el('sourceText').value = 'Appeal notice: account disabled.';
+  await s7.el('addSource').onclick();
+  const dupCase = JSON.parse(s7.saved);
+  const dupId = dupCase.sources[0].id;
+  const dupRec = s7.store().get(dupId);
+  assert.ok(dupRec, 'setup: the original must be stored');
+  const beforeDup = s7.saved;
+  const dupJson = JSON.parse(s7.saved);
+  dupJson.sources = [
+    { ...dupJson.sources[0], file: { name: 'a.eml', type: 'eml', size: 5, sha256: sha('aaaaa'), base64: btoa('aaaaa') } },
+    { ...dupJson.sources[0], file: { name: 'b.eml', type: 'eml', size: 5, sha256: sha('bbbbb'), base64: btoa('bbbbb') } },
+  ];
+  s7.failSave = true;
+  s7.el('importFile').files = [{ text: async () => JSON.stringify(dupJson) }];
+  await s7.el('importFile').onchange({ target: s7.el('importFile') });
+  s7.failSave = false;
+  assert.equal(s7.saved, beforeDup, 'the failed import must leave the case unchanged');
+  const dupRestored = s7.store().get(dupId);
+  assert.equal(dupRestored.base64, dupRec.base64, 'duplicate-id rollback must restore the true original, not an intermediate import');
+
   // --- migration: a legacy draft with embedded bytes upgrades, idempotently ---
   const legacySha = sha('old.eml text');
   const legacyJson = JSON.stringify({
