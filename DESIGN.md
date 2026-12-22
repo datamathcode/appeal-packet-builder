@@ -70,8 +70,9 @@ Contrast is enforced by `src/contrast.test.ts` (runs with the suite): 23 text pa
 ≥ 4.5:1, 5 border/focus pairs ≥ 3:1, plus a coverage assertion that every `--aui-*`
 token the installed components reference is defined — the palette cannot drift
 silently. **Composite hover/state pairs** (Blancbot's PR #22 finding) are computed
-inside component styles and cannot be resolved statically; they are verified as
-computed styles in the browser pass (BROWSER_VERIFICATION.md, pass 23, pending).
+inside component styles and cannot be resolved statically; they were verified as
+computed styles in the browser pass (BROWSER_VERIFICATION.md, pass 23: 16/16 pairs,
+all ≥ 4.5:1).
 
 ## Decisions
 
