@@ -1,21 +1,21 @@
 # Appeal Packet Builder
 
-**Stage: prototype (`v0.1.0` released); MVP (`P0`) in progress.** The current main branch includes early MVP work and is not a completed MVP.
+**Stage: prototype (`v0.1.0` released); MVP (`P0`) in progress.** The repository is mid-rebuild: the application is now a React app built entirely from [affectUI](https://www.affectui.com) Free components (issue #23); the previous single-file version is kept in [`legacy/`](legacy/) for reference. The MVP is not complete — see [MVP_GATE.md](MVP_GATE.md).
 
-The MVP scope includes decision-specific route guidance for Claude, Gemini Apps, and ChatGPT/OpenAI. The current main branch offers an initial guide linked to official instructions. MVP route testing uses published instructions and synthetic notices; volunteer notices can improve coverage after release.
+The MVP scope includes decision-specific route guidance for Claude, Gemini Apps, and ChatGPT/OpenAI. The route table is linked to official instructions. MVP route testing uses published instructions and synthetic notices; volunteer notices can improve coverage after release.
 
 Turn platform notices, correspondence, and dated events into a sourced timeline and an editable appeal packet. Designed for creators, small businesses, and advocacy groups dealing with an automated platform decision.
 
 ## What it does
 
 - Records the decision, account reference, requested resolution, and known deadline.
-- Keeps excerpts or descriptions of notices and correspondence in a numbered evidence index. The current main branch can attach a local PDF, image, text, or email original up to 750 KB to an evidence item, record its SHA-256, and include its bytes in the JSON backup.
+- Keeps excerpts or descriptions of notices and correspondence in a numbered evidence index. Original files up to 750 KB (PDF, image, text, or email) attach to an evidence item; each is hashed with SHA-256, stored in the browser's IndexedDB, and re-embedded into JSON backups on export.
 - Links timeline events to sources and flags recollections without documentary support.
-- Gives evidence persistent citation IDs and lets users review claims against cited excerpts on the current main branch.
-- Offers a choice of AI-service decision types and links to the provider's published review guidance, while recording the route stated in the user's own notice.
+- Gives evidence persistent citation IDs and lets users review claims against cited excerpts. Citation previews appear on hover.
+- Offers a choice of AI-service decision types and links to the provider's published review guidance, while recording the route stated in the user's own notice. Guidance shows its checked date, its age, and an aging warning past 180 days.
 - Records country or region, account type, prior appeal attempts, and the location of supporting excerpts in originals. Evidence can be marked as compared with the original; unverified items stay visible in the gaps list and packet.
 - Generates an editable Markdown packet with a timeline, request, and evidence index.
-- Saves the working draft in browser storage; exports Markdown and portable JSON.
+- Saves the working draft in browser storage; exports Markdown and portable JSON. Every destructive or replacing action asks first, in a real dialog.
 
 The app offers draft text from small `.txt` and `.eml` files. It does not extract PDF text, run OCR on images, verify the factual content of evidence, or send appeals. The user must review extracted text and manually describe PDFs and images. A checksum detects changes to a backed-up original during import; it does not prove the original is authentic.
 
@@ -23,30 +23,50 @@ See the [feature roadmap](ROADMAP.md) for planned evidence preservation, appeal 
 
 ## Getting started
 
-Download `appeal-packet-builder.html` and open it in a modern browser. No installation, account, server, API key, or build step is required. Add case details, evidence, and events; then select **Generate from case**. Review and edit the packet before downloading it.
+The app is a static build — no account, server, or API key:
 
-To make a backup, select **Export case .json**. **Import case .json** replaces the current browser draft after confirmation. Keep that JSON private: it contains pasted evidence, account details, and any attached original files in Base64 form. Downloaded packets contain case details and evidence metadata but do not embed the original attachments. Browser storage is specific to the browser profile and can be lost when site data is cleared. Original files are stored separately from case text: bytes live in the browser's IndexedDB storage and the case draft keeps text and file metadata; Export case .json re-embeds original files, so backups stay self-contained. Each attached file is limited to 750 KB and the serialized case draft has a 2.5-million-character storage budget; export a backup before adding more evidence.
+```bash
+npm ci
+npm run dev        # development server
+# or
+npm run build && npm run preview   # production build, served locally
+```
+
+Add case details, evidence, and events; then select **Generate from case**. Review and edit the packet before downloading it.
+
+To make a backup, select **Export case .json**. **Import case .json** replaces the current browser draft after confirmation. Keep that JSON private: it contains pasted evidence, account details, and any attached original files in Base64 form. Downloaded packets contain case details and evidence metadata but do not embed the original attachments. Browser storage is specific to the browser profile and can be lost when site data is cleared. Original files are stored separately from case text: bytes live in IndexedDB and the case draft keeps text and file metadata; Export re-embeds original bytes, so backups stay self-contained. Each attached file is limited to 750 KB and the serialized case draft has a 2.5-million-character storage budget; export a backup before adding more evidence.
 
 ## Architecture and development
 
-This repository has one standalone HTML file with embedded CSS and vanilla JavaScript. It uses `localStorage`, `IndexedDB`, `Blob` downloads, and the browser clipboard API where available. No external scripts or network requests are part of the app. Evidence and events use stable internal IDs. Display citations such as `[S1]` are persistent and are never reused after source removal.
+React 19 + Vite + TypeScript (strict). Every control is a literal [affectUI](https://www.affectui.com) Free (MIT) component installed from the official registry into `src/components/ui/` — 23 items, never edited or restyled from outside; branding happens only through the `--aui-*` token layer in `src/index.css`. The built app makes no network requests and ships no external scripts. Domain logic is pure and dependency-injected in `src/lib/`, so the hybrid-storage contract, citation rules, route table, and packet template are unit-tested without a DOM. Evidence and events use stable internal IDs; display citations such as `[S1]` are persistent and never reused after source removal.
 
 | File | Purpose |
 | --- | --- |
-| `appeal-packet-builder.html` | Complete client-side application |
+| `src/App.tsx` | State hub: case data, notice stack, the action surface |
+| `src/sections/` | The seven sections, wired to affectUI components |
+| `src/components/ui/` | Installed affectUI components (do not edit) |
+| `src/components/ui/NOTICE.md` | Upstream MIT notice for the vendored affectUI components (© 2026 Florian Höller (adfects)) |
+| `src/lib/` | Pure domain logic: storage flow, validation, guides, packet |
+| `src/contrast.test.ts` | Palette contrast gate + token coverage |
+| `legacy/` | The previous single-file app and its node suites (reference) |
 | `CHANGELOG.md` | Release history |
 | `ROADMAP.md` | MVP boundary and later stages |
 | `MVP_GATE.md` | Release criteria and current verification status |
-| `BROWSER_VERIFICATION.md` | Real-browser verification record and reproduction steps |
+| `BROWSER_VERIFICATION.md` | Real-browser verification record (passes 1–22 = legacy app) |
 | `CONTRIBUTING.md` | Contribution and safe notice-submission guide |
-| `UI_RESEARCH.md` | Free UI library review and visual direction |
-| `DESIGN.md` | Current visual system: direction, reference lock, tokens, decisions, rejections |
-| `tests/smoke.cjs` | Citation and claim integrity smoke test |
-| `tests/attachments.cjs` | Original-file backup and checksum smoke test |
-| `tests/static-audit.cjs` | Form-label, offline asset, and reduced-motion checks |
+| `UI_RESEARCH.md` | UI library review and visual direction |
+| `DESIGN.md` | Design ledger: direction, component map, tokens, decisions |
 | `LICENSE` | MIT license |
 
-Run `node tests/static-audit.cjs`, `node tests/smoke.cjs`, and `node tests/attachments.cjs` for structural accessibility, citation, route-selection, source-location, and original-file backup checks. A CI workflow runs all three on pull requests and pushes to `main`. `BROWSER_VERIFICATION.md` records the 2026-12-22 Chromium passes plus the 2026-12-22 Cua Space passes 21–22 (real Firefox round trips and data-loss tests; AT-SPI screen-reader data path with Orca): keyboard reachability, attachment round trips, tamper and quota rejection, persistence, emulated mobile layout, and reduced motion, plus what remains untested (NVDA/VoiceOver speech output, physical devices, Safari; Firefox is partially covered and cannot render true 390/320 px viewports because of its ~500 px minimum window width). Manually exercise add, edit, delete, import, export, packet generation, keyboard navigation, and mobile layout before a release. The static audit is not a screen-reader test.
+Run the suite and the type-checked build:
+
+```bash
+npm ci
+npm run build   # tsc -b && vite build
+npm test        # 98 Vitest tests, including the contrast gate
+```
+
+CI runs the same three steps on pull requests and pushes to `main`. The legacy node suites in `legacy/tests/` are kept for reference and are no longer part of CI. `BROWSER_VERIFICATION.md` records the Chromium and Cua Space passes 1–22 against the legacy single-file app: keyboard reachability, attachment round trips, tamper and quota rejection, persistence, emulated mobile layout, and reduced motion, plus what remains untested (NVDA/VoiceOver speech output, physical devices, Safari; Firefox is partially covered and cannot render true 390/320 px viewports because of its ~500 px minimum window width). Browser verification of the React rebuild is pass 23, pending. Manually exercise add, edit, delete, import, export, packet generation, keyboard navigation, and mobile layout before a release. The contrast gate is not a screen-reader test.
 
 ## Contributing
 
