@@ -257,3 +257,24 @@ main {
   display: grid;
   gap: 4px;
 }
+
+/* Forced-colors (high-contrast) support — issue #27, found by pass 24.
+   The vendored text-field and text-area components indicate focus with a
+   1px box-shadow on their wrapper (.ui-tf__box / .ui-ta__box:focus-within,
+   text-field.tsx:365, text-area.tsx:318) while the inputs themselves set
+   outline: 0. Chromium's forced-colors mode strips box-shadow, so keyboard
+   focus became invisible on every text input in high-contrast mode while
+   outline-based rings (buttons, selects, date triggers, checkboxes) stayed
+   visible. An author outline on the wrapper is force-colored by the UA to
+   the system highlight, restoring a visible ring without editing the
+   vendored components (NOTICE.md convention). Verified by re-running the
+   Tab-walk ring probe with forced-colors active: every text-input stop now
+   shows the ring on the element or an ancestor (baseline: ring null on 6
+   consecutive input stops). */
+@media (forced-colors: active) {
+  .ui-tf__box:focus-within,
+  .ui-ta__box:focus-within {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+}
