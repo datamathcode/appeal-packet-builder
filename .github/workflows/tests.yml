@@ -22,3 +22,5 @@ jobs:
         run: node tests/smoke.cjs
       - name: Attachment backup and integrity test
         run: node tests/attachments.cjs
+      - name: Palette contrast audit
+        run: node tests/contrast.cjs
