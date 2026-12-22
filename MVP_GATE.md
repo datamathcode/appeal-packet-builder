@@ -4,11 +4,11 @@ Target: 2026-12-21 07:59 America/New_York. This checklist records observations, 
 
 | Gate | Current evidence | State |
 | --- | --- | --- |
-| Original evidence can be attached and backed up | PDF, image, text, and EML files up to 750 KB; SHA-256 and Base64 in JSON; synthetic EML, PDF, and PNG backup/import tests plus tampering, oversize, and quota rollback | Partial: real-browser round trip untested |
-| Excerpts and claims are traceable | Stable source IDs, exact quote match to stored excerpt, manual original location, verified-against-original flag, gap warnings | Partial: user verification is required; no independent source authentication |
-| Claude, Gemini Apps, and ChatGPT/OpenAI route guide | All coded branches exercised by synthetic selection test; official guidance rechecked 2026-12-20 | Partial: synthetic notice scenarios and published route review pending; account-gated forms may remain untested |
-| Backup and migration | Legacy normalization, attachment checksum rejection, storage limit rollback in smoke tests | Partial: full real-browser import/export and profile persistence untested |
-| Accessibility and mobile | Static labels, descriptive list actions, live status, reduced-motion CSS; static audit passes | Partial: keyboard, screen reader, and mobile interactive pass pending |
+| Original evidence can be attached and backed up | PDF, image, text, and EML files up to 750 KB; SHA-256 and Base64 in JSON; synthetic EML, PDF, and PNG backup/import tests plus tampering, oversize, and quota rollback; 2026-12-22 Chromium round trips for PNG, TXT, and PDF originals passed (BROWSER_VERIFICATION.md passes 4–6, 9, 11) | Partial: EML round trip is Node-test-only; cross-browser untested |
+| Excerpts and claims are traceable | Stable source IDs, exact quote match to stored excerpt, manual original location, verified-against-original flag, gap warnings; 2026-12-22 Chromium pass confirmed exact-quote enforcement, citation numbering after delete, and broken-citation visibility (BROWSER_VERIFICATION.md passes 7, 10) | Partial: user verification is required; no independent source authentication |
+| Claude, Gemini Apps, and ChatGPT/OpenAI route guide | All coded branches exercised by synthetic selection test; official guidance rechecked 2026-12-20 and link-checked live 2026-12-22; 2026-12-22 Chromium pass confirmed route label and guidance link render in the packet (BROWSER_VERIFICATION.md pass 8) | Partial: synthetic notice scenarios and published route review pending; account-gated forms may remain untested |
+| Backup and migration | Legacy normalization, attachment checksum rejection, storage limit rollback in smoke tests; 2026-12-22 Chromium export/import round trip, tampered and malformed rejection, import cancel, quota message with intact draft, and reload persistence passed (BROWSER_VERIFICATION.md passes 9–15) | Partial: cross-browser and multi-profile persistence untested |
+| Accessibility and mobile | Static labels, descriptive list actions, live status, reduced-motion CSS; static audit passes; 2026-12-22 Chromium pass confirmed full keyboard reachability, Enter activation, visible focus rings, reduced-motion behavior, and no horizontal overflow at 320/390/768 px (BROWSER_VERIFICATION.md passes 1–3, 16–17) | Partial: screen reader and physical-device mobile passes pending |
 
 ## Release decision
 
