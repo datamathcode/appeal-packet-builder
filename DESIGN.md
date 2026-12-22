@@ -125,7 +125,7 @@ computed styles in the browser pass (BROWSER_VERIFICATION.md, pass 23, pending).
 
 ## Verification
 
-- 98 Vitest tests: the ported logic contract (route table, fixed-clock aging, validateFile, normalize/cite/gaps, packet template, the 23-scenario hybrid storage suite plus the failed-save and import round-trip paths from the PR #24 review), the app boot test (seven sections, legacy copy, gaps, empty states, packet accessible name), and the contrast gate above. `tsc -b` + `vite build` green. CI runs install → build → test on PRs and pushes. The vendored components carry their upstream MIT notice in `src/components/ui/NOTICE.md`.
+- 98 Vitest tests: the ported logic contract (route table, fixed-clock aging, validateFile, normalize/cite/gaps, packet template, the 23-scenario hybrid storage suite plus the failed-save and import round-trip paths from the PR #24 review), the app boot test (seven sections, legacy copy, gaps, empty states, packet accessible name), and the contrast gate above. `tsc -b` + `vite build` green. CI runs install → build → test on PRs and pushes. The vendored components carry their upstream MIT notice — © 2026 Florian Höller (adfects), per the flohoeller/affectui LICENSE — in `src/components/ui/NOTICE.md`.
 - Passes 1–22 in BROWSER_VERIFICATION.md verified the **legacy single-file app**
   (now in `legacy/`). They are not evidence for this stack. **Pass 23 (pending):**
   the React app in a real browser — IndexedDB round trips, computed hover/state

@@ -45,7 +45,7 @@ React 19 + Vite + TypeScript (strict). Every control is a literal [affectUI](htt
 | `src/App.tsx` | State hub: case data, notice stack, the action surface |
 | `src/sections/` | The seven sections, wired to affectUI components |
 | `src/components/ui/` | Installed affectUI components (do not edit) |
-| `src/components/ui/NOTICE.md` | Upstream affectUI MIT notice for the vendored components |
+| `src/components/ui/NOTICE.md` | Upstream MIT notice for the vendored affectUI components (© 2026 Florian Höller (adfects)) |
 | `src/lib/` | Pure domain logic: storage flow, validation, guides, packet |
 | `src/contrast.test.ts` | Palette contrast gate + token coverage |
 | `legacy/` | The previous single-file app and its node suites (reference) |

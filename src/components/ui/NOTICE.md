@@ -12,11 +12,13 @@ dropdown-menu, empty-state, form-field, grid-background, hover-card,
 icon-button, kbd, notification-stack, progress-tracker, scroll-area, select,
 separator, switch, text-area, text-field, tips-panel, tooltip.
 
-The upstream registry does not publish a per-component copyright string (its
-metadata fields `license`, `author`, and `copyright` are null, as checked on
-2026-12-22). The Free tier is distributed under the MIT License; the copyright
-is attributed to affectUI and the full permission notice is reproduced below,
-as the MIT License requires it to accompany copies or substantial portions.
+The upstream registry metadata (`license`, `author`, and `copyright` fields,
+null as checked on 2026-12-22) publishes no per-component copyright string.
+The notice is taken from the upstream project LICENSE —
+https://github.com/flohoeller/affectui/blob/main/LICENSE, verified directly on
+2026-12-22: the affectUI Free components are MIT licensed, copyright held by
+Florian Höller (adfects). The full permission notice is reproduced below, as
+the MIT License requires it to accompany copies or substantial portions.
 
 The remainder of this repository is © DMC Labs under the MIT License — see the
 root `LICENSE`.
@@ -25,7 +27,7 @@ root `LICENSE`.
 
 MIT License
 
-Copyright (c) affectUI
+Copyright (c) 2026 Florian Höller (adfects)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
