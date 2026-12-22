@@ -1,8 +1,8 @@
 # Appeal Packet Builder roadmap
 
-Updated 2026-12-20. This is a product plan, not a statement that all listed features exist. The starting point is the [v0.1.0 browser app](README.md): manually pasted evidence, sourced events, an editable Markdown packet, and local JSON backup.
+Updated 2026-12-22. This is a product plan, not a statement that all listed features exist. The starting point is the [v0.1.0 browser app](README.md): manually pasted evidence, sourced events, an editable Markdown packet, and local JSON backup.
 
-**Stage labels:** `v0.1.0` = prototype; `P0` completion = MVP, including Claude, Gemini Apps, and ChatGPT/OpenAI decision routes; `P1` = complete appeal cycle; `P2` = additional playbooks and collaboration. The main branch has begun P0, but P0 exit criteria are not yet met. Stable citations, claim review, initial AI-service guidance, bounded original-file storage, manual source locations, and explicit user verification flags exist. Real-browser backup validation, synthetic notice scenarios checked against official guidance, and accessibility review remain.
+**Stage labels:** `v0.1.0` = prototype; `P0` completion = MVP, including Claude, Gemini Apps, and ChatGPT/OpenAI decision routes; `P1` = complete appeal cycle; `P2` = additional playbooks and collaboration. The main branch has begun P0, but P0 exit criteria are not yet met. Stable citations, claim review, initial AI-service guidance, bounded original-file storage, manual source locations, and explicit user verification flags exist. A Chromium browser-verification pass recorded 2026-12-22 ([BROWSER_VERIFICATION.md](BROWSER_VERIFICATION.md)) covers keyboard reachability, PNG/TXT/PDF attachment round trips, tamper and quota rejection, persistence, emulated mobile layout, and reduced motion. Still remaining: synthetic notice scenarios checked against official guidance, cross-browser validation (Firefox, Safari), EML round trip in a browser, screen-reader review, and physical-device mobile checks.
 
 ## Product promise
 

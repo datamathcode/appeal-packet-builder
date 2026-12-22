@@ -37,6 +37,7 @@ This repository has one standalone HTML file with embedded CSS and vanilla JavaS
 | `CHANGELOG.md` | Release history |
 | `ROADMAP.md` | MVP boundary and later stages |
 | `MVP_GATE.md` | Release criteria and current verification status |
+| `BROWSER_VERIFICATION.md` | Real-browser verification record and reproduction steps |
 | `CONTRIBUTING.md` | Contribution and safe notice-submission guide |
 | `UI_RESEARCH.md` | Free UI library review and visual direction |
 | `tests/smoke.cjs` | Citation and claim integrity smoke test |
@@ -44,7 +45,7 @@ This repository has one standalone HTML file with embedded CSS and vanilla JavaS
 | `tests/static-audit.cjs` | Form-label, offline asset, and reduced-motion checks |
 | `LICENSE` | MIT license |
 
-Run `node tests/static-audit.cjs`, `node tests/smoke.cjs`, and `node tests/attachments.cjs` for structural accessibility, citation, route-selection, source-location, and original-file backup checks. Manually exercise add, edit, delete, import, export, packet generation, keyboard navigation, and mobile layout before a release. The static audit is not a screen-reader test. Browser automation remains to be added.
+Run `node tests/static-audit.cjs`, `node tests/smoke.cjs`, and `node tests/attachments.cjs` for structural accessibility, citation, route-selection, source-location, and original-file backup checks. A CI workflow runs all three on pull requests and pushes to `main`. `BROWSER_VERIFICATION.md` records a 2026-12-22 Chromium pass: keyboard reachability, attachment round trips, tamper and quota rejection, persistence, emulated mobile layout, and reduced motion, plus what remains untested (screen reader, physical devices, Firefox and Safari). Manually exercise add, edit, delete, import, export, packet generation, keyboard navigation, and mobile layout before a release. The static audit is not a screen-reader test.
 
 ## Contributing
 
