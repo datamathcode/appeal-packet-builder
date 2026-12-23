@@ -4,6 +4,8 @@
 
 ### Added
 
+- Pass 25: the PDF original round trip is now proven end-to-end on the React stack in a real browser — attach with a manual excerpt and location, export JSON with the bytes embedded (decode byte-identical), clear the draft, re-import, and a byte-identical Download original (740-byte synthetic fixture, SHA-256 `2ac165f4…9fac`; BROWSER_VERIFICATION.md pass 25; evidence in `/opt/data/ops/appeal-packet-builder/pass25-pdf-roundtrip-2026-12-23/`). This closes the gap where the PDF round trip had been proven on the legacy app only.
+
 - Route guidance re-validation tooling (issue #16 part B): `tools/revalidate-guides.mjs` re-checks each provider guidance URL (HTTP status, redirect target, and a SHA-256 fingerprint of the extracted visible text plus the sorted set of href link destinations — digit runs of 16+ collapsed, above the E.164 15-digit phone maximum, matching the observed 19–20-digit chrome ids; raw help-center HTML was measured unstable across requests) against the committed baseline `tools/guide-snapshots.json`; exit 0 clean, 1 findings, 2 tooling error. Finding kinds: broken-link, content-drift, redirect-drift, url-changed, no-snapshot, stale-baseline, fetch-error. Baseline and `checked`-date updates land through reviewed PRs only; the app still makes no network requests. Vitest covers the tooling (20 tests: table parsing, comparison findings, fingerprint stability and sensitivity including phone numbers and link destinations, and the fetch-error path without live network); the live baseline was recorded 2026-12-22 with all three provider pages clean across repeated runs. The scheduled run that files drift issues is a separate system change awaiting approval.
 
 ### Changed
