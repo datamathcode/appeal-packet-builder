@@ -1,0 +1,42 @@
+{
+  "toolVersion": 2,
+  "generatedAt": "2026-12-23T01:11:20.370Z",
+  "guides": {
+    "claude": {
+      "service": "claude",
+      "url": "https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals",
+      "checked": "2026-12-20",
+      "status": 200,
+      "finalUrl": "https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals",
+      "redirected": false,
+      "sha256": "abe8082b74f1f5c35e68d04f57c767f4bf16b36616efde1bd3ec5f642a2400c8",
+      "bytes": 212462,
+      "textBytes": 3504,
+      "fetchedAt": "2026-12-23T01:11:19.765Z"
+    },
+    "gemini": {
+      "service": "gemini",
+      "url": "https://support.google.com/gemini/answer/18481641",
+      "checked": "2026-12-20",
+      "status": 200,
+      "finalUrl": "https://support.google.com/gemini/answer/18481641",
+      "redirected": false,
+      "sha256": "548e7f2cd8388e79f4d690bbb7de1248cefabcf9d5c3ad0db608e77072c323a9",
+      "bytes": 1668926,
+      "textBytes": 11933,
+      "fetchedAt": "2026-12-23T01:11:20.120Z"
+    },
+    "openai": {
+      "service": "openai",
+      "url": "https://help.openai.com/en/articles/10562188-openai-account-warnings-safety-suspensions-and-closures",
+      "checked": "2026-12-20",
+      "status": 200,
+      "finalUrl": "https://help.openai.com/en/articles/10562188-openai-account-warnings-safety-suspensions-and-closures",
+      "redirected": false,
+      "sha256": "8d11e3ab872dd98daac51b2f01aaf75b4043b3d84ab298871fb3ee016ff53775",
+      "bytes": 101092,
+      "textBytes": 7483,
+      "fetchedAt": "2026-12-23T01:11:20.370Z"
+    }
+  }
+}

@@ -62,7 +62,7 @@ Run the suite and the type-checked build:
 ```bash
 npm ci
 npm run build   # tsc -b && vite build
-npm test        # 98 Vitest tests, including the contrast gate
+npm test        # 119 Vitest tests, including the contrast gate and the guidance-revalidation tool tests
 ```
 
 CI runs the same three steps on pull requests and pushes to `main`. The legacy single-file app and its node suites were removed after the React rebuild passed browser verification (issue #23). `BROWSER_VERIFICATION.md` records the Chromium and Cua Space passes 1–22 against the legacy single-file app: keyboard reachability, attachment round trips, tamper and quota rejection, persistence, emulated mobile layout, and reduced motion, plus what remains untested (NVDA/VoiceOver speech output, physical devices, Safari; Firefox is partially covered and cannot render true 390/320 px viewports because of its ~500 px minimum window width). Browser verification of the React rebuild is recorded in passes 23–24 (pass 23: Cua Space, Chromium 156 — 69 checks plus 16 computed contrast pairs; pass 24: forced-colors, which found and led to the fix for invisible text-input focus rings, issue #27). Manually exercise add, edit, delete, import, export, packet generation, keyboard navigation, and mobile layout before a release. The contrast gate is not a screen-reader test.

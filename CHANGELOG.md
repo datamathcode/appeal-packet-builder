@@ -2,6 +2,10 @@
 
 ## Unreleased — P0 MVP work
 
+### Added
+
+- Route guidance re-validation tooling (issue #16 part B): `tools/revalidate-guides.mjs` re-checks each provider guidance URL (HTTP status, redirect target, and a SHA-256 fingerprint of the extracted visible text plus the sorted set of href link destinations — digit runs of 16+ collapsed, above the E.164 15-digit phone maximum, matching the observed 19–20-digit chrome ids; raw help-center HTML was measured unstable across requests) against the committed baseline `tools/guide-snapshots.json`; exit 0 clean, 1 findings, 2 tooling error. Finding kinds: broken-link, content-drift, redirect-drift, url-changed, no-snapshot, stale-baseline, fetch-error. Baseline and `checked`-date updates land through reviewed PRs only; the app still makes no network requests. Vitest covers the tooling (20 tests: table parsing, comparison findings, fingerprint stability and sensitivity including phone numbers and link destinations, and the fetch-error path without live network); the live baseline was recorded 2026-12-22 with all three provider pages clean across repeated runs. The scheduled run that files drift issues is a separate system change awaiting approval.
+
 ### Changed
 
 - Removed the legacy single-file app and its node suites (`legacy/`) after the React rebuild passed real-browser verification, completing issue #23's acceptance criteria. Recorded browser verification passes 23–24 for the React stack (BROWSER_VERIFICATION.md; PR #26 docs record, PR #28 forced-colors fix): pass 23 — 69 checks plus 16 computed contrast pairs in a throwaway Cua Space (boot, keyboard reachability, hybrid IndexedDB storage, byte-identical export→import round trip, tamper/quota rejection, layout at 320/390/768 px, reduced motion, hover-card, date picker, dialog Escape behavior); pass 24 — forced-colors verification found keyboard focus invisible on text inputs and textareas (issue #27), and the app-level `src/index.css` fix restores rings on 14/14 Tab stops with normal mode unchanged. README, ROADMAP, UI_RESEARCH, DESIGN, CONTRIBUTING, and the CI workflow comment updated to match. All 98 Vitest tests pass.
