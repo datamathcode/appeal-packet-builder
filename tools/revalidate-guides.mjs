@@ -92,24 +92,35 @@ export function compareSnapshots(guides, results, snapshots) {
 }
 
 /**
- * Fingerprint one help-center page: visible text only, with volatile digit
- * runs collapsed. Raw HTML is unstable across requests for these providers
- * (measured 2026-12-22: per-request session tokens in the raw body on all
- * three pages, and a 16-20-digit internal id in Google's help-center chrome),
- * so hashing raw bytes reports drift on every run. Extracted visible text is
- * stable; collapsing runs of 16+ digits removes the observed id noise (the
- * measured ids ran 19-20 digits) while staying above the E.164 maximum of
- * 15 digits, so phone numbers remain verbatim and real guidance changes
- * (words, dates, links, emails, phone numbers) still change the hash
- * (Blancbot, PR #31: a 9-digit threshold collapsed 10-11 digit phone numbers
- * and made an edited phone number hash identically).
- * Pure; exported for tests.
+ * Fingerprint one help-center page: visible text plus link destinations.
+ * Raw HTML is unstable across requests for these providers (measured
+ * 2026-12-22: per-request session tokens in the raw body on all three pages,
+ * and a 16-20-digit internal id in Google's help-center chrome), so hashing
+ * raw bytes reports drift on every run. Extracted visible text is stable;
+ * collapsing runs of 16+ digits removes the observed id noise (the measured
+ * ids ran 19-20 digits) while staying above the E.164 maximum of 15 digits,
+ * so phone numbers remain verbatim (Blancbot, PR #31: a 9-digit threshold
+ * collapsed 10-11 digit phone numbers and made an edited phone number hash
+ * identically).
+ *
+ * Link destinations are part of the fingerprint (Blancbot, PR #31 round 2:
+ * stripping tags hid href edits — a changed appeal target with unchanged
+ * anchor text would have reported clean). Script, style, and comment content
+ * is removed BEFORE href extraction, so volatile ids and JSON-LD hrefs inside
+ * them never enter the hash; fragment-only differences are ignored; the href
+ * set is sorted and deduplicated so chrome reordering does not drift.
  */
 export function fingerprint(html) {
-  const text = html
+  const shell = html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ');
+  const hrefs = [...new Set(
+    [...shell.matchAll(/href\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)]
+      .map((m) => (m[1] ?? m[2] ?? '').split('#')[0].trim())
+      .filter(Boolean),
+  )].sort();
+  const text = shell
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
@@ -120,7 +131,8 @@ export function fingerprint(html) {
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/\d{16,}/g, '#');
-  return { sha256: createHash('sha256').update(text).digest('hex'), textBytes: text.length };
+  const combined = `${text}\nHREFS\n${hrefs.join('\n')}`;
+  return { sha256: createHash('sha256').update(combined).digest('hex'), textBytes: text.length };
 }
 
 /**

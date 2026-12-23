@@ -92,6 +92,24 @@ describe('fingerprint (tools/revalidate-guides.mjs)', () => {
     const b = fingerprint('<p>+123****2346</p>');
     expect(a.sha256).not.toBe(b.sha256);
   });
+
+  it('includes link destinations: an edited href changes the hash even with identical anchor text (Blancbot, PR #31 round 2)', () => {
+    const a = fingerprint('<p>Use <a href="https://support.example/appeal-v1">the appeal form</a>.</p>');
+    const b = fingerprint('<p>Use <a href="https://support.example/appeal-v2">the appeal form</a>.</p>');
+    expect(a.sha256).not.toBe(b.sha256);
+  });
+
+  it('ignores fragment-only href differences (same destination, different anchor)', () => {
+    const a = fingerprint('<p><a href="https://x.example/appeal#top">the form</a></p>');
+    const b = fingerprint('<p><a href="https://x.example/appeal#section-2">the form</a></p>');
+    expect(a.sha256).toBe(b.sha256);
+  });
+
+  it('never picks up hrefs from script or style content', () => {
+    const a = fingerprint('<p>the form</p><script>var u = "https://evil.example/volatile-1";</script>');
+    const b = fingerprint('<p>the form</p><script>var u = "https://evil.example/volatile-2";</script>');
+    expect(a.sha256).toBe(b.sha256);
+  });
 });
 
 describe('checkAll (tools/revalidate-guides.mjs)', () => {
