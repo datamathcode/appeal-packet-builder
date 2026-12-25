@@ -14,4 +14,13 @@ Target: 2026-12-21 07:59 America/New_York. This checklist records observations, 
 
 ## Release decision
 
+2026-12-25 check: all three official guide URLs returned HTTP 200 and the
+published Claude, Gemini Apps, and OpenAI route instructions were reviewed.
+The OpenAI fingerprint alert from 2026-12-24 was caused by its visible
+"Updated: N days ago" counter advancing; the repository tool now normalizes
+that counter and retains the article text and link destinations in its hash.
+The new baseline matched a second fetch. This is published-guidance review,
+not verification of signed-in forms or representative notices. Gate states
+remain Partial.
+
 Do not label the build MVP or publish an MVP release while any P0 gate is partial. A passing Node smoke test is evidence for the covered logic only. Published provider instructions and synthetic notices are the MVP route validation baseline; volunteer redacted notices will improve later coverage. Where platform forms require account access, distinguish published instructions from testing a live submission. Never submit a real appeal merely to test the app.
