@@ -57,6 +57,13 @@ describe('parseGuides (tools/revalidate-guides.mjs)', () => {
 });
 
 describe('fingerprint (tools/revalidate-guides.mjs)', () => {
+  it('ignores a help-center relative updated age but detects changed guidance', () => {
+    const a = fingerprint('<p>Updated: 9 days ago</p><p>Use the appeal link in your email.</p>');
+    const b = fingerprint('<p>Updated: 10 days ago</p><p>Use the appeal link in your email.</p>');
+    const changed = fingerprint('<p>Updated: 10 days ago</p><p>Use a different appeal link.</p>');
+    expect(a.sha256).toBe(b.sha256);
+    expect(a.sha256).not.toBe(changed.sha256);
+  });
   it('ignores per-request noise: a volatile 16+ digit id in chrome text does not change the hash', () => {
     const a = fingerprint('<html><body><nav>main menu 1205006152844391316 true</nav><article>Use the appeal link in the warning email.</article></body></html>');
     const b = fingerprint('<html><body><nav>main menu 16607304166409243951 true</nav><article>Use the appeal link in the warning email.</article></body></html>');
