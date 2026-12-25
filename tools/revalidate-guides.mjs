@@ -109,6 +109,9 @@ export function compareSnapshots(guides, results, snapshots) {
  * is removed BEFORE href extraction, so volatile ids and JSON-LD hrefs inside
  * them never enter the hash; fragment-only differences are ignored; the href
  * set is sorted and deduplicated so chrome reordering does not drift.
+ * OpenAI's visible "Updated: N days ago" label advances daily without an
+ * article edit; normalize that exact relative-age pattern, while retaining
+ * the surrounding article text and link destinations in the hash.
  */
 export function fingerprint(html) {
   const shell = html
@@ -130,7 +133,10 @@ export function fingerprint(html) {
     .replace(/&gt;/g, '>')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/\d{16,}/g, '#');
+    .replace(/\d{16,}/g, '#')
+    // Help-center chrome advances this relative timestamp every day even
+    // when the article and its appeal destinations have not changed.
+    .replace(/Updated: \d+ days? ago\b/g, 'Updated: [relative date]');
   const combined = `${text}\nHREFS\n${hrefs.join('\n')}`;
   return { sha256: createHash('sha256').update(combined).digest('hex'), textBytes: text.length };
 }
