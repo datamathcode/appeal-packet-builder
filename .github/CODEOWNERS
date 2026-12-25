@@ -1,1 +1,16 @@
-IyBDb2RlIG93bmVycyDigJQgZGF0YW1hdGhjb2RlL2FwcGVhbC1wYWNrZXQtYnVpbGRlcgojCiMgUmV2aWV3IGF1dGhvcml0eSBmb3IgdGhpcyByZXBvc2l0b3J5OiBGb3VuZGVyICYgQ0VPIGRlY2lzaW9uIG9mIDIwMjYtMTItMTUsCiMgYXBwbGllZCBhcyB0aGUgRU5HLVNPUC0wMDIgwqc2LjEgcmVwb3NpdG9yeSBiYXNlbGluZSBvbiAyMDI2LTEyLTI1LgojCiMgVGhlIGZvdXIgcmV2aWV3ZXJzIGFuZCBhcHByb3ZlcnMgYXJlIExlbW1hIChAbGVtbWF6ZXJvKSwgQmxhbmMgKEBCbGFuY2JvdCksCiMgTmFyYW5qbyAoQG5hcmFuam9ib3QpIGFuZCBOb3ZhIChARE1DQm90cykuIEF0IGxlYXN0IG9uZSBhcHByb3ZhbCBmcm9tIGEgY29kZQojIG93bmVyIGlzIHJlcXVpcmVkIGJlZm9yZSBtZXJnZSBieSB0aGUgcnVsZXNldCAibWFpbiByZXZpZXcgZ2F0ZSIgKGlkCiMgMzA0OTQ3MjIpLiBBbnkgb25lIG9mIHRoZSBmb3VyIHNhdGlzZmllcyBpdDsgdGhleSBhcmUgYWx0ZXJuYXRpdmVzLCBub3QgYSBzZXQuCiMKIyBBIHJldmlld2VyIG5ldmVyIGFwcHJvdmVzIGEgcHVsbCByZXF1ZXN0IGl0IGF1dGhvcmVkLiBUaGUgd29ya2Zsb3cgdGhhdAojIGdvdmVybnMgcmV2aWV3ZXIgYmVoYXZpb3VyIGlzIHJlYWQtb25seSBvdXRzaWRlIHRoZSBGb3VuZGVyICYgQ0VPJ3MgZXhwcmVzcwojIGFwcHJvdmFsLiBPcGVuQm90R2l0IChAb3BlbmJvdGdpdFtib3RdKSBpcyBuZXZlciBhIGNvZGUgb3duZXIgYW5kIGFuIGFwcHJvdmFsCiMgZnJvbSBpdCBpcyBuZXZlciBjb3VudGVkLgoKKiAgQGxlbW1hemVybyAgQEJsYW5jYm90ICBAbmFyYW5qb2JvdCAgQERNQ0JvdHMK
+# Code owners — datamathcode/appeal-packet-builder
+#
+# Review authority for this repository: Founder & CEO decision of 2026-12-15,
+# applied as the ENG-SOP-002 §6.1 repository baseline on 2026-12-25.
+#
+# The four reviewers and approvers are Lemma (@lemmazero), Blanc (@Blancbot),
+# Naranjo (@naranjobot) and Nova (@DMCBots). At least one approval from a code
+# owner is required before merge by the ruleset "main review gate" (id
+# 30494722). Any one of the four satisfies it; they are alternatives, not a set.
+#
+# A reviewer never approves a pull request it authored. The workflow that
+# governs reviewer behaviour is read-only outside the Founder & CEO's express
+# approval. OpenBotGit (@openbotgit[bot]) is never a code owner and an approval
+# from it is never counted.
+
+*  @lemmazero  @Blancbot  @naranjobot  @DMCBots
