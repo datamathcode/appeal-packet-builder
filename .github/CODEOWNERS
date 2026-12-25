@@ -1,0 +1,16 @@
+# Code owners — datamathcode/appeal-packet-builder
+#
+# Review authority for this repository: Founder & CEO decision of 2026-12-15,
+# applied as the ENG-SOP-002 §6.1 repository baseline on 2026-12-25.
+#
+# The four reviewers and approvers are Lemma (@lemmazero), Blanc (@Blancbot),
+# Naranjo (@naranjobot) and Nova (@DMCBots). At least one approval from a code
+# owner is required before merge by the ruleset "main review gate" (id
+# 30494722). Any one of the four satisfies it; they are alternatives, not a set.
+#
+# A reviewer never approves a pull request it authored. The workflow that
+# governs reviewer behaviour is read-only outside the Founder & CEO's express
+# approval. OpenBotGit (@openbotgit[bot]) is never a code owner and an approval
+# from it is never counted.
+
+*  @lemmazero  @Blancbot  @naranjobot  @DMCBots
